@@ -627,9 +627,23 @@ void apply_moltenvk_config() {
     setenv("MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS", "1", 1);
     setenv("MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS", "0", 1);
     setenv("MVK_CONFIG_RESUME_LOST_DEVICE", "1", 1);
-    // Mithril flips vertex Y itself for the default framebuffer. MoltenVK must
-    // not flip as well, or the two cancel and the frame comes out mirrored.
-    setenv("MVK_CONFIG_SHADER_CONVERSION_FLIP_VERTEX_Y", "0", 1);
+    // MobileGL NEVER touches MVK_CONFIG_SHADER_CONVERSION_FLIP_VERTEX_Y:
+    // grep over its whole Vulkan backend returns zero hits.  MoltenVK's flip
+    // is the Vulkan->Metal axis conversion (Vulkan NDC Y grows DOWN, Metal
+    // grows UP); Mithril's gl_Position.y negation is the separate GL->Vulkan
+    // conversion for default-FBO draws.  They live on different sides of the
+    // Vulkan semantic boundary and do not cancel.
+    //
+    // Forcing it to 0 here used to be racy: our library constructor only wins
+    // if it runs before MoltenVK latches its config.  On iOS launchers that
+    // dlopen MoltenVK and create a VkInstance first, the env arrived too late,
+    // so the SAME binary behaved differently on iOS and macOS.  Leaving the
+    // MoltenVK default in place makes the behaviour deterministic everywhere,
+    // which is what MobileGL does.  MITHRIL_MVK_FLIP=0/1 restores the old
+    // override explicitly for A/B testing on device.
+    if (const char* mvkFlip = std::getenv("MITHRIL_MVK_FLIP")) {
+        setenv("MVK_CONFIG_SHADER_CONVERSION_FLIP_VERTEX_Y", mvkFlip, 1);
+    }
     setenv("MVK_CONFIG_MAX_ACTIVE_METAL_COMMAND_BUFFERS_PER_QUEUE", "2", 1);
     setenv("MVK_CONFIG_VK_SEMAPHORE_SUPPORT_STYLE", "2", 1);
 #endif
@@ -697,14 +711,17 @@ bool init_device() {
     //   remains usable. It does NOT recreate VkDevice; Mithril owns rebuild.
     //   Keeping this enabled avoids needlessly making recoverable faults sticky.
     //
-    // MVK_CONFIG_SHADER_CONVERSION_FLIP_VERTEX_Y=0: MoltenVK's global vertex Y
-    //   flip is DISABLED. Y flipping is now handled at the shader-translation
-    //   layer (Shader.cpp inject_position_fixup with flip_y=true) ONLY for the
-    //   default framebuffer (FBO 0). User-created FBOs use the non-flipped
-    //   variant so their textures stay in GL Y-up orientation for correct
-    //   sampling by GL shaders. The global MoltenVK flip applied Y inversion to
-    //   ALL vertex shaders indiscriminately, which turned user-FBO texture
-    //   content upside-down and was the root cause of the red/black screen.
+    // MVK_CONFIG_SHADER_CONVERSION_FLIP_VERTEX_Y: intentionally NOT set.
+    //   MobileGL's Vulkan backend never overrides it either (zero hits in its
+    //   whole source tree).  MoltenVK's flip implements Vulkan's top-left NDC
+    //   on top of Metal's bottom-left NDC; Mithril's gl_Position.y negation is
+    //   the separate GL->Vulkan conversion for default-FBO draws only
+    //   (Shader.cpp inject_position_fixup, flip_y=true).  Overriding the
+    //   MoltenVK default from a library constructor was racy on iOS: the
+    //   launcher may dlopen MoltenVK and create a VkInstance BEFORE our
+    //   constructor runs, so the same binary flipped differently on iOS/macOS.
+    //   Leaving the default in place makes both platforms deterministic.
+    //   Set MITHRIL_MVK_FLIP=0/1 to override explicitly for A/B testing.
     //   Deep reference: MobileGL GetShaderTransformFlags applies PositionYFlip
     //   only when currentDrawFBO->IsDefaultFramebuffer(), never globally.
     //

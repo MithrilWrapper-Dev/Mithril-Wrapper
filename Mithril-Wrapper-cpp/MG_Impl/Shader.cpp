@@ -890,7 +890,8 @@ static void inject_ubo_block_bindings(std::string& source, GLenum gl_stage) {
     source.swap(out);
 }
 
-void inject_position_fixup(std::string& src, GLenum gl_stage, bool flip_y) {
+void inject_position_fixup(std::string& src, GLenum gl_stage, bool flip_y,
+                           int surface_rotate) {
     if (gl_stage != GL_VERTEX_SHADER) return;
     static const std::regex main_re(R"(\bvoid\s+main\s*\()");
     if (!std::regex_search(src, main_re)) return;
@@ -904,6 +905,33 @@ void inject_position_fixup(std::string& src, GLenum gl_stage, bool flip_y) {
         src += "    _mithril_original_main();\n";
     if (flip_y) {
         src += "    gl_Position.y = -gl_Position.y;\n";
+    }
+    // MobileGL ProgramFactory::InsertPositionFixup: PositionYFlip is applied
+    // to EVERY default-FBO draw, and the preTransform rotation is composed on
+    // top of the ALREADY-flipped (x, -y).  Identity emits nothing, so the
+    // existing Y-flipped SPIR-V is bit-for-bit unchanged.
+    //   90  : (x,-y) -> ( y,  x)     [x' = -(-y), y' = x]
+    //   180 : (x,-y) -> (-x,  y)     [x' = -x,    y' = -(-y)]
+    //   270 : (x,-y) -> (-y, -x)     [x' = -y,    y' = -x]
+    if (flip_y && surface_rotate != 0) {
+        switch (surface_rotate) {
+        case 90:
+            src += "    { float _mr_x = gl_Position.x;\n"
+                   "      gl_Position.x = -gl_Position.y;\n"
+                   "      gl_Position.y = _mr_x; }\n";
+            break;
+        case 180:
+            src += "    gl_Position.x = -gl_Position.x;\n"
+                   "    gl_Position.y = -gl_Position.y;\n";
+            break;
+        case 270:
+            src += "    { float _mr_x = gl_Position.x;\n"
+                   "      gl_Position.x = gl_Position.y;\n"
+                   "      gl_Position.y = -_mr_x; }\n";
+            break;
+        default:
+            break;
+        }
     }
     src += "    gl_Position.z = (gl_Position.z + gl_Position.w) * 0.5;\n}\n";
 }
@@ -1273,7 +1301,7 @@ std::mutex& glslang_compile_mutex() {
 bool glsl_to_spirv(GLenum gl_stage, const std::string& src,
                    std::vector<uint32_t>& spirv, std::string& info,
                    const std::unordered_map<std::string, GLuint>* attrib_bindings,
-                   bool flip_y) {
+                   bool flip_y, int surface_rotate = 0) {
     std::lock_guard<std::mutex> glslang_lock(glslang_compile_mutex());
     glslang_init();
     EShLanguage stage = to_esh_stage(gl_stage);
@@ -1327,7 +1355,7 @@ bool glsl_to_spirv(GLenum gl_stage, const std::string& src,
     // wrap_loose_uniforms only touches `uniform` declarations, so it never
     // interferes with the injection.
     // Deep reference: MobileGL GetShaderTransformFlags + InsertPositionFixup.
-    inject_position_fixup(source, gl_stage, flip_y);
+    inject_position_fixup(source, gl_stage, flip_y, surface_rotate);
     if (std::getenv("MITHRIL_VS_PROBE") && gl_stage == GL_VERTEX_SHADER) {
         const char* call = "    _mithril_original_main();\n";
         size_t cp = source.find(call);
@@ -1520,7 +1548,7 @@ bool glsl_to_spirv(GLenum gl_stage, const std::string& src,
 bool shader_translate(GLenum gl_stage, const std::string& glsl_source,
                       std::vector<uint32_t>& out_spirv, std::string& out_info_log,
                       const std::unordered_map<std::string, GLuint>* attrib_bindings,
-                      bool flip_y) {
+                      bool flip_y, int surface_rotate) {
     const char* stage_name =
         gl_stage == GL_VERTEX_SHADER ? "vertex" :
         gl_stage == GL_FRAGMENT_SHADER ? "fragment" : "other";
@@ -1533,6 +1561,9 @@ bool shader_translate(GLenum gl_stage, const std::string& glsl_source,
     // would be returned for one of the two framebuffer types.
     uint64_t key = fnv1a(glsl_source) ^ (uint64_t)gl_stage * 0x9E3779B97F4A7C15ULL;
     if (flip_y) key ^= 0xABCD1234567890ABULL;
+    // MobileGL memoises transform flags: each preTransform gets its own
+    // vertex variant instead of reusing the identity one.
+    key ^= (uint64_t)(uint32_t)surface_rotate * 0xD6E8FEB86659FD93ULL;
     if (attrib_bindings) {
         for (const auto& kv : *attrib_bindings) {
             key ^= fnv1a(kv.first) ^ ((uint64_t)kv.second * 0x100000001B3ULL);
@@ -1553,7 +1584,8 @@ bool shader_translate(GLenum gl_stage, const std::string& glsl_source,
                      stage_name, glsl_source.size(), (int)flip_y);
 
     std::vector<uint32_t> spirv;
-    if (!glsl_to_spirv(gl_stage, glsl_source, spirv, out_info_log, attrib_bindings, flip_y)) {
+    if (!glsl_to_spirv(gl_stage, glsl_source, spirv, out_info_log, attrib_bindings,
+                       flip_y, surface_rotate)) {
         MITHRIL_LOG_ERROR("shader", "GLSL->SPIR-V failed for %s shader: %s",
                           stage_name, out_info_log.c_str());
         return false;
@@ -1579,11 +1611,13 @@ bool shader_translate(GLenum gl_stage, const std::string& glsl_source,
 // always valid. Results are cached (thread-safe) so repeated failures of the
 // same stage don't re-invoke glslang.
 bool get_fallback_spirv(GLenum gl_stage, bool flip_y,
-                        std::vector<uint32_t>& out_spirv) {
+                        std::vector<uint32_t>& out_spirv,
+                        int surface_rotate) {
     // Cache key: stage + flip_y
     static std::mutex fallback_mu;
     static std::unordered_map<uint64_t, std::vector<uint32_t>> fallback_cache;
-    uint64_t key = (uint64_t)gl_stage | (flip_y ? (1ULL << 32) : 0);
+    uint64_t key = (uint64_t)gl_stage | (flip_y ? (1ULL << 32) : 0)
+                   | ((uint64_t)(uint32_t)surface_rotate << 40);
     {
         std::lock_guard<std::mutex> lk(fallback_mu);
         auto it = fallback_cache.find(key);
@@ -1623,7 +1657,7 @@ bool get_fallback_spirv(GLenum gl_stage, bool flip_y,
 
     std::vector<uint32_t> spirv;
     std::string info;
-    if (!glsl_to_spirv(gl_stage, source, spirv, info, nullptr, flip_y)) {
+    if (!glsl_to_spirv(gl_stage, source, spirv, info, nullptr, flip_y, surface_rotate)) {
         MITHRIL_LOG_ERROR("shader", "FATAL: fallback shader compilation failed: %s",
                           info.c_str());
         return false;

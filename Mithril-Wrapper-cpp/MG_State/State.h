@@ -425,6 +425,11 @@ struct Program {
     // (Red/black screen fix — must be preserved.)
     std::vector<uint32_t> vertexSpirv;
     std::vector<uint32_t> vertexSpirvYFlipped;
+    // MobileGL composes the swapchain preTransform rotation ON TOP of the
+    // always-applied PositionYFlip (ProgramFactory::InsertPositionFixup).
+    // Index 0/90/180/270 -> degrees; entry 0 aliases vertexSpirvYFlipped.
+    // Empty entries mean "fall back to vertexSpirvYFlipped" (identity).
+    std::vector<uint32_t> vertexSpirvRotated[4];
     std::vector<uint32_t> fragmentSpirv;
     // Compute stage (GL_COMPUTE_SHADER). Empty for graphics-only programs;
     // backend_get_or_create_compute_pipeline() bails out on empty.

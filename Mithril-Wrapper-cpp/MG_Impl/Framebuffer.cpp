@@ -641,8 +641,9 @@ void glBlitFramebuffer(GLint srcX0, GLint srcY0, GLint srcX1, GLint srcY1,
     if (dst_format == VK_FORMAT_UNDEFINED) dst_format = VK_FORMAT_R8G8B8A8_UNORM;
 
     // Y-flip handling: the draw path now flips vertex Y in the shader for
-    // default-FBO rendering (MVK_CONFIG_SHADER_CONVERSION_FLIP_VERTEX_Y=0),
-    // so default-FBO content is in Vulkan's top-left orientation. But blits
+    // default-FBO rendering (MobileGL GetShaderTransformFlags: PositionYFlip
+    // for every default-FBO draw), so default-FBO content is in Vulkan's
+    // top-left orientation. But blits
     // bypass the vertex shader, so blitting TO the default framebuffer needs
     // the destination Y flipped to convert GL bottom-left coords to Vulkan
     // top-left coords. User FBOs (no Y flip in draw path) keep GL orientation,

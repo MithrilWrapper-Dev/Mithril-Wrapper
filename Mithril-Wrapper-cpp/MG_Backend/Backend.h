@@ -773,22 +773,32 @@ int backend_render_pass_active(void);
  * Whether Mithril should apply its OWN vertex-Y flip for default-framebuffer
  * content.
  *
- * Mithril flips gl_Position.y in the shader for draws to FBO 0 so GL's
- * bottom-left NDC maps onto Vulkan/Metal's top-left framebuffer. That is
- * correct ONLY when MoltenVK is not doing the same flip. MoltenVK's
- * shaderConversionFlipVertexY is read once at vkCreateInstance, so the
- * MVK_CONFIG_SHADER_CONVERSION_FLIP_VERTEX_Y=0 we set in init_device() is
- * ignored whenever the host process already created a Vulkan instance before
- * Mithril started (common on iOS launchers). Two flips cancel out: the content
- * stays in GL orientation and Metal displays it mirrored, i.e. upside down.
+ * MobileGL applies PositionYFlip to EVERY default-framebuffer draw, then
+ * composes the swapchain preTransform rotation on top of it. Mithril used to
+ * suppress the flip for ROTATE_90/270 instead, which mirrored the frame once
+ * the presentation engine rotated it (the upside-down symptom on landscape
+ * iOS). The flip is now unconditional; backend_surface_rotate() supplies the
+ * rotation that Shader.cpp composes into the same vertex variant.
  *
- * Returns 1 (flip) or 0 (don't). Overridable with MITHRIL_YFLIP=0/1 so the
- * orientation can be corrected without a rebuild.
+ * MoltenVK's own shaderConversionFlipVertexY is left at its default (as in
+ * MobileGL), so behaviour no longer depends on library load order.
+ * Overridable with MITHRIL_YFLIP=0/1 for A/B testing on device.
  */
 #ifdef __cplusplus
 extern "C"
 #endif
 int backend_yflip_enabled(void);
+
+/*
+ * VkSurfaceCapabilitiesKHR::currentTransform of the live swapchain, in
+ * degrees (0 / 90 / 180 / 270).  MobileGL keys both its shader transform
+ * flags and its default-framebuffer rectangle mapping off this value.
+ * Returns 0 before a swapchain exists.
+ */
+#ifdef __cplusplus
+extern "C"
+#endif
+int backend_surface_rotate(void);
 
 /*
  * Real GPU query objects (VkQueryPool); see CommandStream.cpp. Safe to call

@@ -183,8 +183,17 @@ static bool prepare_draw(GLenum mode) {
     // on iOS where the host owned a VkInstance before our config was set),
     // adding our own flip would render the whole frame vertically mirrored.
     const bool want_yflip = is_default_fbo && (backend_yflip_enabled() != 0);
+    // MobileGL composes the swapchain preTransform ON TOP of PositionYFlip.
+    // Pick the variant that matches the live transform; identity (or a
+    // variant that failed to compile) falls back to vertexSpirvYFlipped.
+    const int sr = backend_surface_rotate();
+    const int rotIdx = (sr == 90) ? 1 : (sr == 180) ? 2 : (sr == 270) ? 3 : 0;
+    const std::vector<uint32_t>& flippedVariant =
+        (rotIdx != 0 && !prog->vertexSpirvRotated[rotIdx].empty())
+            ? prog->vertexSpirvRotated[rotIdx]
+            : prog->vertexSpirvYFlipped;
     const std::vector<uint32_t>& vs_spirv = want_yflip
-        ? prog->vertexSpirvYFlipped : prog->vertexSpirv;
+        ? flippedVariant : prog->vertexSpirv;
 
     // Defensive: skip draws whose shader translation produced no SPIR-V
     // (e.g. glslang failed on an unrecognised construct). Issuing the draw

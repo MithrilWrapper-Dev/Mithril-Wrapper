@@ -633,6 +633,11 @@ int encoder_height_for_yflip() {
     return e.passActive ? e.height : 0;
 }
 
+int encoder_width_for_yflip() {
+    EncoderState& e = encoder();
+    return e.passActive ? e.width : 0;
+}
+
 void set_clear_color(float r, float g, float b, float a) {
     auto& e = encoder();
     e.clearColor[0] = r; e.clearColor[1] = g; e.clearColor[2] = b; e.clearColor[3] = a;
@@ -2545,6 +2550,24 @@ void backend_set_fbo_attachment_tex_ids(GLuint* color_tex_ids, int color_count,
 void backend_end_render_pass(void) { mithril::vk::end_render_pass(); }
 int backend_render_pass_active(void) { return mithril::vk::render_pass_active()?1:0; }
 
+// The swapchain preTransform, expressed in degrees.  MobileGL keys its shader
+// transform flags and its rectangle mapping off exactly this value.
+static int surface_rotate_from_swapchain() {
+    if (mithril::vk::Swapchain* sc = mithril::vk::active_swapchain()) {
+        switch (sc->preTransform) {
+        case VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR:  return 90;
+        case VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR: return 180;
+        case VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR: return 270;
+        default: return 0;
+        }
+    }
+    return 0;
+}
+
+extern "C" int backend_surface_rotate(void) {
+    return surface_rotate_from_swapchain();
+}
+
 int backend_yflip_enabled(void) {
     // Report every transition, with the reason. The orientation has been wrong
     // across several attempts and the two candidate causes are
@@ -2553,48 +2576,33 @@ int backend_yflip_enabled(void) {
     // JVM -D properties will not set an environment variable). Seeing
     // "source=env" vs "source=default" in the log settles it in one run.
     static int last = -1;
-    const char* source = "default(no swapchain yet)";
+    const char* source = "mobilegl-parity";
+    // MobileGL GetShaderTransformFlags() sets PositionYFlip for EVERY
+    // default-framebuffer draw, unconditionally.  A quarter turn does NOT
+    // suppress it: the rotation is composed ON TOP of the flip in
+    // ProgramFactory::InsertPositionFixup (SurfaceRotate90/270).  The old
+    // implementation disabled the flip for ROTATE_90/270, which left the
+    // frame vertically mirrored once the presentation engine rotated it -
+    // the "upside down" symptom on landscape iOS.
     int v = 1;
 
     if (const char* e = std::getenv("MITHRIL_YFLIP")) {
         v = (e[0] == '0') ? 0 : 1;
         source = "env";
-    } else {
-        // MobileGL parity: orientation comes from the SURFACE TRANSFORM, not
-        // from the platform. A quarter turn (ROTATE_90/270) already reorients
-        // the image on presentation, so flipping gl_Position.y on top of it
-        // mirrors the frame. Identity and 180 keep the flip.
-        // Ref: MobileGL IsQuarterTurnPreTransform / GetShaderTransformFlags.
-        //
-        // Deliberately not cached until a swapchain exists: caching on the
-        // first call locked in IDENTITY - and therefore "flip" - for the whole
-        // session, because the first call comes from the shader-compile path
-        // and runs before any surface exists.
-        static int cached = 1;
-        static bool have_transform = false;
-        if (mithril::vk::Swapchain* sc = mithril::vk::active_swapchain()) {
-            const VkSurfaceTransformFlagBitsKHR t = sc->preTransform;
-            cached = (t == VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR ||
-                      t == VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR) ? 0 : 1;
-            have_transform = true;
-        }
-        // No platform special case. MoltenVK's flip is now disabled before any
-        // VkInstance can exist (apply_moltenvk_config in Device.cpp), so
-        // Mithril is the only flipper on every platform and the surface
-        // transform is the only thing that can suppress the flip.
-        //
-        // An iOS-only branch used to force "do not flip" here, on the theory
-        // that MoltenVK was still flipping because the host created an instance
-        // first. On device that produced zero flips - menu text and logo upside
-        // down, the reported symptom. Removing it makes iOS follow the same
-        // path as macOS, which is known-correct in CI.
-        v = cached;
-        source = have_transform ? "surface-transform" : "default(no swapchain yet)";
     }
 
     if (v != last) {
         last = v;
-        MITHRIL_LOG_WARN("orient", "yflip=%d source=%s", v, source);
+        // If MoltenVK's own shaderConversionFlipVertexY is still TRUE (host
+        // created a VkInstance before our library constructor ran on iOS), the
+        // two flips cancel and the frame is upside down.  MITHRIL_YFLIP=0 is
+        // the one-switch A/B test for that case; the log records which side
+        // was taken.
+        const char* mvk = std::getenv("MVK_CONFIG_SHADER_CONVERSION_FLIP_VERTEX_Y");
+        MITHRIL_LOG_WARN("orient", "yflip=%d source=%s rotate=%d "
+                         "MVK_FLIP_VERTEX_Y=%s",
+                         v, source, surface_rotate_from_swapchain(),
+                         mvk ? mvk : "unset(default=true)");
     }
     return v;
 }
@@ -2822,21 +2830,39 @@ void backend_set_viewport(int x, int y, int w, int h, double znear, double zfar)
     // active (rare — the GL frontend normally begins a pass before issuing
     // viewport state), fall back to g_state->viewportH (the GL-tracked
     // viewport height).
-    int fbHeight = mithril::vk::encoder_height_for_yflip();
-    if (fbHeight <= 0 && mithril::g_state) {
-        fbHeight = mithril::g_state->viewportH;
+    // MobileGL ComputeGLViewport / GetDefaultFramebufferRectMapping: rectangle
+    // conversion applies ONLY to the default framebuffer, and the conversion
+    // depends on preTransform (identity -> flipY, 180 -> mirrorX, quarter turn
+    // -> no same-axis conversion).  User FBOs keep GL rects verbatim.
+    // Mithril used to flip Y unconditionally for every FBO and every
+    // transform, which desynchronised the viewport from the shader's
+    // PositionYFlip and was a second source of the upside-down frame.
+    const bool isDefaultFbo = mithril::g_state &&
+                              mithril::g_state->currentDrawFBO == 0;
+    bool flipY = false, mirrorX = false;
+    if (isDefaultFbo) {
+        switch (surface_rotate_from_swapchain()) {
+        case 180:  mirrorX = true; break;
+        case 90: case 270: break;           // no same-axis conversion
+        default:   flipY = true; break;
+        }
     }
-    int vk_y = fbHeight - y - h;
-    // Shadowed on the RESOLVED rect: the Y-flip depends on the active pass
-    // height, so a pass change that alters the resolved rect is seen here
-    // even when the GL arguments are unchanged.
+    int fbHeight = mithril::vk::encoder_height_for_yflip();
+    if (fbHeight <= 0 && mithril::g_state) fbHeight = mithril::g_state->viewportH;
+    int fbWidth = mithril::vk::encoder_width_for_yflip();
+    if (fbWidth <= 0 && mithril::g_state) fbWidth = mithril::g_state->viewportW;
+    const int vk_x = mirrorX ? (fbWidth  - x - w) : x;
+    const int vk_y = flipY   ? (fbHeight - y - h) : y;
+    // Shadowed on the RESOLVED rect: the mapping depends on the active pass
+    // extent and preTransform, so a pass change is seen here even when the
+    // GL arguments are unchanged.
     auto& sh = mithril::vk::encoder().shadow;
-    if (sh.vpValid && sh.vpX == x && sh.vpY == vk_y && sh.vpW == w && sh.vpH == h &&
+    if (sh.vpValid && sh.vpX == vk_x && sh.vpY == vk_y && sh.vpW == w && sh.vpH == h &&
         sh.vpNear == znear && sh.vpFar == zfar) return;
-    sh.vpValid = true; sh.vpX = x; sh.vpY = vk_y; sh.vpW = w; sh.vpH = h;
+    sh.vpValid = true; sh.vpX = vk_x; sh.vpY = vk_y; sh.vpW = w; sh.vpH = h;
     sh.vpNear = znear; sh.vpFar = zfar;
     VkViewport vp{};
-    vp.x        = (float)x;
+    vp.x        = (float)vk_x;
     vp.y        = (float)vk_y;
     vp.width    = (float)w;
     vp.height   = (float)h;
@@ -2857,16 +2883,29 @@ void backend_set_scissor(int x, int y, int w, int h) {
     //
     // Mirrors MobileGL VulkanRenderer's scissor.y = extent.height -
     // glScissor.y - glScissor.height.
-    int fbHeight = mithril::vk::encoder_height_for_yflip();
-    if (fbHeight <= 0 && mithril::g_state) {
-        fbHeight = mithril::g_state->viewportH;
+    // Same MobileGL rect mapping as backend_set_viewport: default FBO only,
+    // and keyed off the swapchain preTransform.
+    const bool isDefaultFbo = mithril::g_state &&
+                              mithril::g_state->currentDrawFBO == 0;
+    bool flipY = false, mirrorX = false;
+    if (isDefaultFbo) {
+        switch (surface_rotate_from_swapchain()) {
+        case 180:  mirrorX = true; break;
+        case 90: case 270: break;
+        default:   flipY = true; break;
+        }
     }
-    int vk_y = fbHeight - y - h;
+    int fbHeight = mithril::vk::encoder_height_for_yflip();
+    if (fbHeight <= 0 && mithril::g_state) fbHeight = mithril::g_state->viewportH;
+    int fbWidth = mithril::vk::encoder_width_for_yflip();
+    if (fbWidth <= 0 && mithril::g_state) fbWidth = mithril::g_state->viewportW;
+    const int vk_x = mirrorX ? (fbWidth  - x - w) : x;
+    const int vk_y = flipY   ? (fbHeight - y - h) : y;
     auto& sh = mithril::vk::encoder().shadow;
-    if (sh.scValid && sh.scX == x && sh.scY == vk_y && sh.scW == w && sh.scH == h) return;
-    sh.scValid = true; sh.scX = x; sh.scY = vk_y; sh.scW = w; sh.scH = h;
+    if (sh.scValid && sh.scX == vk_x && sh.scY == vk_y && sh.scW == w && sh.scH == h) return;
+    sh.scValid = true; sh.scX = vk_x; sh.scY = vk_y; sh.scW = w; sh.scH = h;
     VkRect2D sc{};
-    sc.offset.x = x; sc.offset.y = vk_y;
+    sc.offset.x = vk_x; sc.offset.y = vk_y;
     sc.extent.width = (uint32_t)w; sc.extent.height = (uint32_t)h;
     vkCmdSetScissor(b->commandBuffer, 0, 1, &sc);
 }

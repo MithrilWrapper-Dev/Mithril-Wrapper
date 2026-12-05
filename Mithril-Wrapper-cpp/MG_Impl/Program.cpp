@@ -306,6 +306,53 @@ void glLinkProgram(GLuint program) {
         return;
     }
 
+    // ---- preTransform rotation variants (MobileGL parity) ----
+    // MobileGL GetShaderTransformFlags() applies PositionYFlip to EVERY
+    // default-FBO draw and composes SurfaceRotate90/180/270 on top of it.
+    // Identity reuses vertexSpirvYFlipped verbatim, so a device with no
+    // surface rotation pays zero extra compilations.  Rotated devices build
+    // the three quarter-turn variants once here and Drawing.cpp picks one by
+    // the live preTransform.
+    {
+        static const int kRot[4] = {0, 90, 180, 270};
+        for (int r = 0; r < 4; ++r) p->vertexSpirvRotated[r].clear();
+        p->vertexSpirvRotated[0] = p->vertexSpirvYFlipped;   // identity alias
+        const int activeRot = backend_surface_rotate();
+        if (activeRot != 0) {
+            const auto* bp = has_attrib_bindings ? &p->attribBindings : nullptr;
+            int built = 0;
+            for (int r = 1; r < 4; ++r) {
+                std::vector<uint32_t> rotated;
+                std::string ri;
+                if (mithril::shader_translate(GL_VERTEX_SHADER, vertexSource,
+                                              rotated, ri, bp,
+                                              /*flip_y=*/true, kRot[r])) {
+                    std::string ae;
+                    if (mithril::vk::align_vertex_output_locations(
+                            p->vertexSpirv, rotated, ae)) {
+                        p->vertexSpirvRotated[r] = std::move(rotated);
+                        ++built;
+                        continue;
+                    }
+                    ri = ae;
+                } else if (mithril::get_fallback_spirv(GL_VERTEX_SHADER,
+                                                       /*flip_y=*/true, rotated,
+                                                       kRot[r])) {
+                    p->vertexSpirvRotated[r] = std::move(rotated);
+                    ++built;
+                    continue;
+                }
+                MITHRIL_LOG_WARN("program",
+                    "rotate=%d vertex variant failed for program %u: %s "
+                    "(will fall back to the identity variant)",
+                    kRot[r], program, ri.c_str());
+            }
+            MITHRIL_LOG_INFO("program",
+                "program %u: preTransform rotate=%d, %d/3 rotation variants built",
+                program, activeRot, built);
+        }
+    }
+
     p->linked = true;
     p->infoLog.clear();
 

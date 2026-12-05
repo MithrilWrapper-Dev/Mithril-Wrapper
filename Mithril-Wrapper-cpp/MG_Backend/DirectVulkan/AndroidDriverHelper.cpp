@@ -804,12 +804,27 @@ extern "C" void* load_vulkan_with_driver_helper() {
         return (v && *v) ? std::string(v) : std::string(fallback);
     };
 
-    const std::string native_dir  = env_or(kDriverDirEnv,  "");
+    // ANGLE's helper only ever searched DRIVER_PATH.  FCL / Pojav / Zalith
+    // keep liblinkerhook.so in the LAUNCHER's own native dir, which is a
+    // different app directory from the Turnip plugin dir.  Include both or
+    // the v1/v2 handshake library is invisible to the driver namespace.
+    std::string native_dir = env_or(kDriverDirEnv, "");
+    for (const char* key : {"FCL_NATIVEDIR", "POJAV_NATIVEDIR"}) {
+        const char* v = std::getenv(key);
+        if (v && *v) {
+            if (!native_dir.empty()) native_dir += ":";
+            native_dir += v;
+        }
+    }
     const std::string driver_path = env_or(kDriverNameEnv, kDefaultDriverName);
     const std::string cache_dir   = env_or(kCacheDirEnv,   kDefaultCacheDir);
 
-    dlog("[main] config DRIVER_PATH=\"{}\" DRIVER_LIB=\"{}\" cache=\"{}\"",
-         native_dir, driver_path, cache_dir);
+    dlog("[main] config DRIVER_PATH=\"{}\" FCL_NATIVEDIR=\"{}\" POJAV_NATIVEDIR=\"{}\"",
+         env_or(kDriverDirEnv, "-"),
+         env_or("FCL_NATIVEDIR", "-"),
+         env_or("POJAV_NATIVEDIR", "-"));
+    dlog("[main] DRIVER_LIB=\"{}\" cache=\"{}\" search=\"{}:{}\"",
+         driver_path, cache_dir, kSearchPath, native_dir);
 
     for (int attempt = 1; attempt <= kMaxAttempts; ++attempt) {
         dlog("[main] === attempt {}/{} ===", attempt, kMaxAttempts);

@@ -246,6 +246,16 @@ struct Backend {
      * which is correct but slower. */
     bool             multiDrawIndirectSupported = false;
 
+    /* VK_EXT_vertex_attribute_divisor — GL 4.3 glVertexAttribDivisor(d>1)
+     * needs per-binding divisors, which core Vulkan cannot express: its
+     * VK_VERTEX_INPUT_RATE_INSTANCE is hard-wired to "advance once per
+     * instance". Without this extension Pipeline.cpp has to clamp d>1 to 1,
+     * so instance data repeats too often. MobileGL chains
+     * VkVertexInputBindingDivisorDescriptionEXT (VertexInputStateFactory.cpp:
+     * 102,236-291); we do the same, gated on the device actually exposing the
+     * extension so vkCreateDevice stays spec-safe. */
+    bool             vertexAttributeDivisorSupported = false;
+
     /* drawIndirectCount core feature (Vulkan 1.2) — enables
      * vkCmdDrawIndirectCount / vkCmdDrawIndexedIndirectCount, the backend of
      * GL 4.6 ARB_indirect_parameters (glMultiDraw*IndirectCount). Sodium's

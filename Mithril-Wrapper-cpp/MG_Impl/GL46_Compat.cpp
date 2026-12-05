@@ -1508,17 +1508,54 @@ void glGetUniformSubroutineuiv(GLenum shadertype, GLint location, GLuint* params
     if (params) *params = 0;
 }
 
-/* ---- Query object getters (occlusion/timestamp queries are no-op'd) ---- */
+/* ---- Query object getters (64-bit variants) ----
+ *
+ * These used to be hard-coded zeros while the 32-bit variants in Stubs.cpp
+ * were wired to the real VkQueryPool (CommandStream.cpp, "Real GPU queries").
+ * GL 4.6 defines all four as equivalent; a host that asks for the 64-bit form
+ * — Iris/Sodium-style occlusion consumers commonly do — got 0 for a query
+ * that actually passed, which reads as "nothing visible" and can cull geometry
+ * that is on screen. Mirror glGetQueryObjectiv/glGetQueryObjectuiv exactly:
+ * ask the backend first, fall back to the conservative cached answer only
+ * when no trustworthy measurement exists. MITHRIL_REAL_QUERIES=0 still
+ * restores the conservative behaviour for the whole family.
+ */
 void glGetQueryObjecti64v(GLuint id, GLenum pname, GLint64* params) {
     MITHRIL_ENSURE_INIT();
-    (void)id; (void)pname;
-    if (params) *params = 0;
+    if (!params) return;
+    mithril::Query* q = mithril::state_get_query(id);
+    if (!q || !q->ended) { *params = 0; return; }
+    switch (pname) {
+        case GL_QUERY_RESULT_AVAILABLE:
+            *params = backend_query_result_available(id) ? GL_TRUE : GL_FALSE;
+            break;
+        case GL_QUERY_RESULT: {
+            int ok = 0;
+            uint64_t v = backend_query_result_u64(id, &ok);
+            *params = (GLint64)(ok ? v : q->cachedResult);
+            break;
+        }
+        default: *params = 0; break;
+    }
 }
 
 void glGetQueryObjectui64v(GLuint id, GLenum pname, GLuint64* params) {
     MITHRIL_ENSURE_INIT();
-    (void)id; (void)pname;
-    if (params) *params = 0;
+    if (!params) return;
+    mithril::Query* q = mithril::state_get_query(id);
+    if (!q || !q->ended) { *params = 0; return; }
+    switch (pname) {
+        case GL_QUERY_RESULT_AVAILABLE:
+            *params = backend_query_result_available(id) ? GL_TRUE : GL_FALSE;
+            break;
+        case GL_QUERY_RESULT: {
+            int ok = 0;
+            uint64_t v = backend_query_result_u64(id, &ok);
+            *params = (GLuint64)(ok ? v : q->cachedResult);
+            break;
+        }
+        default: *params = 0; break;
+    }
 }
 
 void glGetQueryIndexediv(GLenum target, GLuint index, GLenum pname, GLint* params) {

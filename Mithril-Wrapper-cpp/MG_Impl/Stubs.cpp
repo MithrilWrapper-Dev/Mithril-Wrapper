@@ -412,8 +412,11 @@ void glSamplerParameterfv(GLuint sampler, GLenum pname, const GLfloat* params) {
 
 /* =========================================================================
  * Query objects (P1-1 / P2-1)
- * Occlusion / primitives-generated / timer queries.  State is tracked; the
- * backend result retrieval is deferred (returns 0 / GL_FALSE until wired).
+ * Occlusion / primitives-generated / timer queries. State is tracked AND the
+ * results come from a real VkQueryPool (see CommandStream.cpp "Real GPU
+ * queries"). The conservative cached answer is used only when the pool could
+ * not be armed — typically because vkCmdResetQueryPool is illegal inside a
+ * render pass. MITHRIL_REAL_QUERIES=0 restores the fully conservative path.
  * ========================================================================= */
 static mithril::QueryTarget query_target_from_gl(GLenum target) {
     switch (target) {

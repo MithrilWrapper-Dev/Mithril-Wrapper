@@ -525,6 +525,10 @@ VkPipeline get_or_create_pipeline(GLuint program,
      * 送过来。拆开需要动 MG_Backend/Backend.h 的 C ABI，那是跨组共享的。
      * 详见交付说明里的遗留项。
      */
+    // Per-binding divisors for d>1 (VK_EXT_vertex_attribute_divisor). Declared
+    // at function scope so the pNext chain below stays alive until
+    // vkCreateGraphicsPipelines is called further down.
+    std::vector<VkVertexInputBindingDivisorDescriptionEXT> divisorDescs;
     for (int i = 0; i < attrib_count; ++i) {
         const MGVertexAttrib& a = attribs[i];
         if (!a.enabled) continue;
@@ -533,21 +537,30 @@ VkPipeline get_or_create_pipeline(GLuint program,
         bd.stride = a.stride > 0 ? (uint32_t)a.stride : 0;
 
         /* divisor > 0 = 按实例步进。divisor > 1 需要
-         * VK_EXT_vertex_attribute_divisor，Device.cpp 目前没启用，只能按 1 处
-         * 理并报警 —— 静默画错比慢一点糟糕得多。实测 Sodium / Iris 用的都是
-         * divisor == 1，走的是下面这条无需扩展的路径。 */
+         * VK_EXT_vertex_attribute_divisor：core Vulkan 的
+         * VK_VERTEX_INPUT_RATE_INSTANCE 固定「每实例一步」，无法表达 d>1。
+         * 设备支持时 we chain a per-binding divisor (MobileGL
+         * VertexInputStateFactory.cpp:236-291); 不支持时退回原来的降级 + 警告。
+         * Sodium / Iris 都用 divisor == 1，因此 d==1 走的是完全相同的老路径。 */
         const uint32_t divisor = attrib_divisor(a.location);
         bd.inputRate = divisor ? VK_VERTEX_INPUT_RATE_INSTANCE
                                : VK_VERTEX_INPUT_RATE_VERTEX;
         if (divisor > 1) {
-            static bool warned = false;
-            if (!warned) {
-                warned = true;
-                MITHRIL_LOG_WARN("vk",
-                    "vertex attrib %d has divisor %u; VK_EXT_vertex_attribute_divisor "
-                    "is not enabled, treating it as 1 (instance data will repeat "
-                    "every instance instead of every %u)",
-                    a.location, divisor, divisor);
+            if (b->vertexAttributeDivisorSupported) {
+                VkVertexInputBindingDivisorDescriptionEXT dd{};
+                dd.binding = bd.binding;
+                dd.divisor = divisor;
+                divisorDescs.push_back(dd);
+            } else {
+                static bool warned = false;
+                if (!warned) {
+                    warned = true;
+                    MITHRIL_LOG_WARN("vk",
+                        "vertex attrib %d has divisor %u; VK_EXT_vertex_attribute_divisor "
+                        "is unavailable, treating it as 1 (instance data will repeat "
+                        "every instance instead of every %u)",
+                        a.location, divisor, divisor);
+                }
             }
         }
         bindDescs.push_back(bd);
@@ -645,6 +658,22 @@ VkPipeline get_or_create_pipeline(GLuint program,
     vertexInput.pVertexBindingDescriptions = bindDescs.data();
     vertexInput.vertexAttributeDescriptionCount = (uint32_t)attrDescs.size();
     vertexInput.pVertexAttributeDescriptions = attrDescs.data();
+
+    // FIX (divisor > 1): chain the per-binding divisors ONLY when the device
+    // exposed VK_EXT_vertex_attribute_divisor. Attaching this struct to a
+    // device without the enabled feature makes vkCreateGraphicsPipelines fail,
+    // which in turn lands the signature in failedSignatures and silently drops
+    // every draw for that program -> the exact red-screen failure mode this
+    // file documents elsewhere. Empty divisorDescs means "no d>1 in use", so
+    // the common (d==0/1) path keeps a null pNext, byte-for-byte as before.
+    VkPipelineVertexInputDivisorStateCreateInfoEXT divisorState{};
+    if (!divisorDescs.empty() && b->vertexAttributeDivisorSupported) {
+        divisorState.sType =
+            VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO_EXT;
+        divisorState.vertexBindingDivisorCount = (uint32_t)divisorDescs.size();
+        divisorState.pVertexBindingDivisors = divisorDescs.data();
+        vertexInput.pNext = &divisorState;
+    }
 
     // ---- Input assembly ----
     VkPipelineInputAssemblyStateCreateInfo ia{};

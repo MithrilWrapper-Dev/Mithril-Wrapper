@@ -1240,6 +1240,19 @@ bool init_device() {
     if (has_extension(devExtProps, VK_EXT_PRIMITIVE_TOPOLOGY_LIST_RESTART_EXTENSION_NAME)) {
         devExts.push_back(VK_EXT_PRIMITIVE_TOPOLOGY_LIST_RESTART_EXTENSION_NAME);
     }
+    // FIX (divisor > 1): GL 4.3 glVertexAttribDivisor allows any divisor, but
+    // core Vulkan's VK_VERTEX_INPUT_RATE_INSTANCE is fixed at 1 instance per
+    // step. VK_EXT_vertex_attribute_divisor supplies the per-binding divisor.
+    // MobileGL enables it in ResolveOptionalDeviceExtensions and chains
+    // VkVertexInputBindingDivisorDescriptionEXT into the vertex input state
+    // (MobileGL VertexInputStateFactory.cpp:102,236-291). Without it Mithril
+    // used to clamp every d>1 to 1 and log a warning; Sodium/Iris happen to
+    // use d==1, but mods that use d>1 rendered wrong instance data.
+    // Conditional: most MoltenVK builds do not expose it, and in that case the
+    // pipeline keeps the old (correct for d<=1) path unchanged.
+    if (has_extension(devExtProps, VK_EXT_VERTEX_ATTRIBUTE_DIVISOR_EXTENSION_NAME)) {
+        devExts.push_back(VK_EXT_VERTEX_ATTRIBUTE_DIVISOR_EXTENSION_NAME);
+    }
 
     float queuePriority = 1.0f;
     VkDeviceQueueCreateInfo queueCI{};
@@ -1359,6 +1372,28 @@ bool init_device() {
         MITHRIL_LOG_INFO("vk",
                          "VK_EXT_primitive_topology_list_restart unavailable; "
                          "primitive restart will be suppressed on list topologies");
+    }
+
+    // FIX (divisor > 1): only chain the feature if the device reports it.
+    // Forcing VK_TRUE on an unsupported feature makes vkCreateDevice return
+    // VK_ERROR_FEATURE_NOT_PRESENT and the whole renderer fails to start —
+    // the same class of bug as root cause P0 above. Query first, then chain
+    // the exact struct vkGetPhysicalDeviceFeatures2 filled in.
+    VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT divisorFeat{};
+    divisorFeat.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES_EXT;
+    divisorFeat.pNext = nullptr;
+    if (has_extension(devExtProps, VK_EXT_VERTEX_ATTRIBUTE_DIVISOR_EXTENSION_NAME)) {
+        VkPhysicalDeviceFeatures2 feat2{};
+        feat2.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
+        feat2.pNext = &divisorFeat;
+        vkGetPhysicalDeviceFeatures2(b->physicalDevice, &feat2);
+        b->vertexAttributeDivisorSupported =
+            divisorFeat.vertexAttributeInstanceRateDivisor == VK_TRUE;
+        if (b->vertexAttributeDivisorSupported) {
+            append_feature(&divisorFeat);
+            MITHRIL_LOG_INFO("vk", "VK_EXT_vertex_attribute_divisor enabled: "
+                             "glVertexAttribDivisor(d>1) is now exact");
+        }
     }
 
     // ---- Core VkPhysicalDeviceFeatures ----

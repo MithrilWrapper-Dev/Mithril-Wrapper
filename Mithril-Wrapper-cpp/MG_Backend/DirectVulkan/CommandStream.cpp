@@ -24,6 +24,17 @@
 #include <unordered_set>
 #include <algorithm>
 
+// Repeated C-linkage declarations: Backend.h declares these inside extern "C",
+// and their definitions live further down in THIS translation unit.  The
+// forward declaration lets begin_render_pass() replay them at pass start.
+extern "C" {
+void backend_set_viewport(int x, int y, int w, int h, double znear, double zfar);
+void backend_set_scissor(int x, int y, int w, int h);
+// The definition sits inside this TU's extern "C" region; keep the forward
+// declaration in the same language linkage or the compiler reports a conflict.
+static void mithril_replay_rect_state_for_pass(void);
+}
+
 // glMemoryBarrier bit tested by backend_memory_barrier. The bundled
 // GL/glcorearb.h in include/ predates ARB_shader_image_load_store's token
 // block, so the one value we actually branch on is spelled out locally
@@ -1598,6 +1609,16 @@ void begin_render_pass(VkImageView* color_views, int color_count,
 
     e.passActive = true;
     e.hasCommands = true;  // begin_render_pass recorded real commands
+    // MobileGL resolves viewport/scissor at DRAW time (ApplyGLViewportState),
+    // against the framebuffer that is current for that pass.  Mithril resolves
+    // them when glViewport()/glScissor() is called, which may happen while a
+    // DIFFERENT framebuffer is bound - and GL does not re-issue them on an FBO
+    // switch.  On identity transforms this is harmless (the mapping does not
+    // depend on the FBO), but on rotated surfaces the rect mapping DOES, and
+    // 699223e's E2E showed the result: 8 recorded draws, a frame consisting
+    // only of clear color.  Replay from the saved GL state once per pass,
+    // after e.width/height are final.  Identity is left completely untouched.
+    ::mithril_replay_rect_state_for_pass();
     e.loadClear = false;  // subsequent passes within the frame use LOAD
     // GL 4.3 ARB_invalidate_subdata: invalidation is one-shot — clear after
     // applying so the next pass uses default STORE (unless re-invalidated).
@@ -2921,6 +2942,42 @@ void backend_set_scissor(int x, int y, int w, int h) {
     sc.offset.x = vk_x; sc.offset.y = vk_y;
     sc.extent.width = (uint32_t)w; sc.extent.height = (uint32_t)h;
     vkCmdSetScissor(b->commandBuffer, 0, 1, &sc);
+}
+
+// Called once per render pass, after e.width/e.height are final.
+//
+// MobileGL ApplyGLViewportState recomputes the rects at draw time; Mithril
+// computes them at glViewport() time.  On identity transforms the rect mapping
+// is FBO-independent so the two are equivalent.  On rotated surfaces it is not,
+// and glViewport() may have been issued while a different FBO was bound (GL
+// does not re-issue viewport state on glBindFramebuffer).  Replaying here fixes
+// exactly that, without touching the identity path that the macOS E2E verifies.
+static void mithril_replay_rect_state_for_pass(void) {
+    if (surface_rotate_from_swapchain() == 0) return;   // identity: no change
+    mithril::GLState* gs = mithril::g_state;
+    if (!gs) return;
+    mithril::vk::Backend* b = mithril::vk::backend();
+    if (!b->commandBuffer || !b->commandBufferRecording) return;
+
+    // Force the setters past their redundant-state shadow: the resolved rect
+    // depends on the pass we just started, even if the GL arguments are equal.
+    auto& sh = mithril::vk::encoder().shadow;
+
+    // Only replay a box GL actually has.  The GL defaults are (0,0,0,0);
+    // backend_set_viewport/scissor pass w/h straight through to VkViewport /
+    // VkRect2D, so feeding those defaults into a fresh command buffer would
+    // rasterise nothing.  Leave the already-recorded state alone instead.
+    if (gs->viewportW > 0 && gs->viewportH > 0) {
+        sh.vpValid = false;
+        backend_set_viewport((int)gs->viewportX, (int)gs->viewportY,
+                             (int)gs->viewportW, (int)gs->viewportH,
+                             gs->depthNear, gs->depthFar);
+    }
+    if (gs->scissorTest && gs->scissorW > 0 && gs->scissorH > 0) {
+        sh.scValid = false;
+        backend_set_scissor((int)gs->scissorX, (int)gs->scissorY,
+                            (int)gs->scissorW, (int)gs->scissorH);
+    }
 }
 
 void backend_bind_vertex_buffers(int firstBinding, int count,

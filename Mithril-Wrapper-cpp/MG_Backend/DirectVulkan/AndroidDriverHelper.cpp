@@ -97,7 +97,7 @@ void build(std::string& out, std::string_view f, T&& v, A&&... a) {
 } // namespace fmt_detail
 
 template <class... A>
-std::string format(std::string_view f, A&&... a) {
+std::string fmt_local(std::string_view f, A&&... a) {
     std::string out;
     fmt_detail::build(out, f, std::forward<A>(a)...);
     return out;
@@ -149,7 +149,7 @@ size_t page_size() {
 // ============================================================================
 template <class... Args>
 void dlog(const char* fmt, Args&&... args) {
-    std::string body = format(fmt, std::forward<Args>(args)...);
+    std::string body = fmt_local(fmt, std::forward<Args>(args)...);
     std::string line = "[mithril][driver_helper][";
     line += std::to_string(static_cast<long long>(getpid()));
     line += "] ";
@@ -159,7 +159,7 @@ void dlog(const char* fmt, Args&&... args) {
 }
 
 std::string hexp(const void* p) {
-    return format("{:#x}", static_cast<uint64_t>(reinterpret_cast<uintptr_t>(p)));
+    return fmt_local("{:#x}", static_cast<uint64_t>(reinterpret_cast<uintptr_t>(p)));
 }
 
 std::string last_dlerror() {
@@ -490,7 +490,7 @@ bool linker_ns_load(std::string_view lib_search_path) {
 
     gNs.android_create_namespace = create_ns;
 
-    std::string full_path = format("{}:{}", kSearchPath, lib_search_path);
+    std::string full_path = fmt_local("{}:{}", kSearchPath, lib_search_path);
     gNs.driver_namespace = create_namespace_local(
         kDriverNamespaceName, full_path.c_str(), full_path.c_str(), 3,
         kNamespaceIsolatedPaths, nullptr);
@@ -518,10 +518,10 @@ DlHandle linker_ns_dlopen_unique(std::string_view tmpdir, std::string_view name,
     static std::atomic<uint16_t> next_id{0};
     const uint16_t id = next_id.fetch_add(1);
 
-    Fd patch_fd = xopen(format("{}/{}_p.so", tmpdir, id), O_CREAT | O_RDWR, S_IRUSR | S_IWUSR);
+    Fd patch_fd = xopen(fmt_local("{}/{}_p.so", tmpdir, id), O_CREAT | O_RDWR, S_IRUSR | S_IWUSR);
     if (!patch_fd) return {};
 
-    Fd real_fd = xopen(format("{}/{}", kSearchPath, name), O_RDONLY);
+    Fd real_fd = xopen(fmt_local("{}/{}", kSearchPath, name), O_RDONLY);
     if (!real_fd) return {};
 
     if (!patch_elf_soname(patch_fd.get(), real_fd.get(), id)) {
@@ -533,7 +533,7 @@ DlHandle linker_ns_dlopen_unique(std::string_view tmpdir, std::string_view name,
     info.flags = ANDROID_DLEXT_USE_NAMESPACE | ANDROID_DLEXT_USE_LIBRARY_FD;
     info.library_fd = patch_fd.get();
     info.library_namespace = gNs.driver_namespace;
-    std::string fd_path = format("/proc/self/fd/{}", patch_fd.get());
+    std::string fd_path = fmt_local("/proc/self/fd/{}", patch_fd.get());
     return xandroid_dlopen_ext(fd_path, flags, &info);
 }
 

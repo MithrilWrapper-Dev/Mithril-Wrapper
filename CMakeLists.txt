@@ -288,6 +288,11 @@ if(ANDROID)
         # codebase calls, forwarding to a driver chosen at runtime, so we no
         # longer link the platform loader (see the file header for why).
         Mithril-Wrapper-cpp/MG_Backend/DirectVulkan/VulkanDispatchAndroid.cpp
+        # ANGLE's libvulkan_loader driver_helper (ported): when the launcher
+        # selects Turnip this returns a patched libvulkan.so whose internal
+        # driver lookup is redirected by the launcher's liblinkerhook.so.
+        # WSI stays in the loader, so no offscreen present path is needed.
+        Mithril-Wrapper-cpp/MG_Backend/DirectVulkan/AndroidDriverHelper.cpp
     )
 endif()
 
@@ -320,35 +325,14 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 )
 
 if(ANDROID)
-    # The driver-selection hook. A separate shared object, because the whole
-    # technique depends on libvulkan.so binding its android_dlopen_ext /
-    # android_load_sphal_library to us: that needs a distinct mapping inside the
-    # linker namespace we build for the loader, and dlopen of one's own path
-    # would hand back the instance that is already loaded. See the source file
-    # header for what it is for and why the platform loader owns WSI.
-    add_library(mithril_vkhook SHARED
-        Mithril-Wrapper-cpp/MG_Backend/DirectVulkan/AndroidVkHook.cpp
-    )
-    set_target_properties(mithril_vkhook PROPERTIES
-        OUTPUT_NAME mithril_vkhook
-        CXX_STANDARD 20
-    )
-    # -Wl,--exclude-libs and no libdl linkage: this object DEFINES
-    # android_dlopen_ext, so it must not also import it. The real
-    # implementations are fetched explicitly with dlopen("libdl.so") + dlsym.
-    target_link_libraries(mithril_vkhook PRIVATE log)
-
-endif()
-
-if(ANDROID)
     # libandroid for ANativeWindow_*, liblog for stderr routing.
     #
     # NOTE: libvulkan is deliberately NOT linked. Linking it hard-binds every
-    # vk* call to whatever driver the platform loader discovers, and the Android
-    # loader only finds drivers through hw_get_module - it ignores
-    # VK_ICD_FILENAMES / VK_DRIVER_FILES. VulkanDispatchAndroid.cpp supplies the
-    # vk* symbols instead and dlopens the driver named by MITHRIL_VULKAN_LIBRARY
-    # or MITHRIL_TURNIP, falling back to libvulkan.so.
+    # vk* call to whatever driver the platform loader discovers.
+    # VulkanDispatchAndroid.cpp supplies the vk* symbols instead and dlopens
+    # either the stock libvulkan.so or the ANGLE driver_helper's patched one
+    # (Turnip). No separate hook .so is built any more: driver redirection is
+    # provided by the launcher's liblinkerhook.so, exactly as ANGLE does it.
     target_link_libraries(${PROJECT_NAME} PRIVATE android log)
 endif()
 

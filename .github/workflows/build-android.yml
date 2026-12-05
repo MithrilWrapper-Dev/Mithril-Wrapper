@@ -56,26 +56,6 @@ jobs:
           cmake --build "build-${{ matrix.abi }}" --target mithril -j"$(nproc)" 2>&1 | tee "native-${{ matrix.abi }}.log"
           exit "${PIPESTATUS[0]}"
 
-      - name: Build driver-selection hook
-        # Separate object: libvulkan.so must bind its android_dlopen_ext /
-        # android_load_sphal_library to it, which requires a distinct mapping in
-        # the namespace built for the loader.
-        #
-        # Non-fatal on purpose: this only adds driver redirection on top of the
-        # stock path. A failure here must still ship an APK that works with the
-        # platform driver, and the log is mirrored to ci-diagnostics so the
-        # failure can be read rather than inferred. Flip to fatal once it builds.
-        continue-on-error: true
-        run: |
-          set +e
-          cmake --build "build-${{ matrix.abi }}" --target mithril_vkhook -j"$(nproc)" 2>&1 | tee "hook-${{ matrix.abi }}.log"
-          rc="${PIPESTATUS[0]}"
-          set -e
-          if [ "$rc" -ne 0 ]; then
-            echo "::warning::driver hook build failed (rc=$rc); APK ships without driver redirection"
-          fi
-          exit 0
-
       - name: Verify no unpackaged runtime dependencies
         # dlopen() reports "library not found" when a DT_NEEDED entry is missing
         # from the APK - and it names OUR library, so the launcher log gives no
@@ -138,15 +118,6 @@ jobs:
           path: build-${{ matrix.abi }}/libmithril.so
           if-no-files-found: error
 
-      - name: Upload hook .so
-        uses: actions/upload-artifact@v4
-        with:
-          name: libmithril-vkhook-${{ matrix.abi }}
-          path: build-${{ matrix.abi }}/libmithril_vkhook.so
-          # Not error: the hook is best-effort, and the APK step already copes
-          # with it being absent.
-          if-no-files-found: warn
-
   apk:
     name: Package APK
     needs: native
@@ -165,20 +136,14 @@ jobs:
         run: |
           set -e
           mkdir -p android/app/src/main/jniLibs
-          # Explicit ABI list: the artifact names are libmithril-<abi> and
-          # libmithril-vkhook-<abi>, and a glob over libmithril-* would read the
-          # hook directory as an ABI called "vkhook-<abi>".
+          # Only one artifact per ABI now: driver redirection is provided by the
+          # launcher's liblinkerhook.so (ANGLE driver_helper model), not by a
+          # hook .so shipped inside our own APK.
           for abi in arm64-v8a armeabi-v7a x86_64; do
             [ -f "native-out/libmithril-$abi/libmithril.so" ] || continue
             mkdir -p "android/app/src/main/jniLibs/$abi"
             cp "native-out/libmithril-$abi/libmithril.so" \
                "android/app/src/main/jniLibs/$abi/libmithril.so"
-            # The hook lives beside libmithril.so so it can be found by
-            # dladdr()ing our own mapping; it is dlopen'd, never linked.
-            if [ -f "native-out/libmithril-vkhook-$abi/libmithril_vkhook.so" ]; then
-              cp "native-out/libmithril-vkhook-$abi/libmithril_vkhook.so" \
-                 "android/app/src/main/jniLibs/$abi/libmithril_vkhook.so"
-            fi
           done
           find android/app/src/main/jniLibs -type f | sort
 

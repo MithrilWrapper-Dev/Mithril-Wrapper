@@ -794,23 +794,71 @@ VkPipeline get_or_create_pipeline(GLuint program,
     // 注意：hash_signature 含 blend_enabled（原始值）而非 effective_blend_enabled，
     // 但 color_formats 也参与哈希，故两个不同格式的 FBO 会得到不同 sig，pipeline
     // 缓存不会冲突，无需修改 hash_signature。
+    // ---- Sanitise the attachment signature ONCE ----------------------------
+    // Both VkPipelineRenderingCreateInfo::colorAttachmentCount and
+    // VkPipelineColorBlendStateCreateInfo::attachmentCount must describe the
+    // same array, and every VkFormat handed to the driver must be a real one.
+    // The GL layer may leave a slot as VK_FORMAT_UNDEFINED (a draw buffer whose
+    // imageView is NULL), and an unresolved format can carry a garbage value.
+    // Drivers such as Turnip index their internal format tables with these
+    // values; VK_FORMAT_UNDEFINED / junk there crashes vkCreateGraphicsPipelines
+    // with a small-address SIGSEGV (observed 0x3a0, R0=0x280), with no return
+    // code and no validation error.
+    //
+    // The spec explicitly allows a pipeline to declare a VALID format for an
+    // attachment that is set to NULL at vkCmdBeginRendering time ("Valid formats
+    // indicate that an attachment can be used - but it is still valid to set the
+    // attachment to NULL when beginning rendering").  So replacing UNDEFINED /
+    // garbage with a real format is spec-safe and keeps the pipeline compatible
+    // with a rendering instance that binds fewer views.
+    constexpr int kMaxColorAttachments = 8;
+    int attachCount = color_count;
+    if (attachCount < 0) attachCount = 0;
+    if (attachCount > kMaxColorAttachments) attachCount = kMaxColorAttachments;
+
+    VkFormat safeColorFmts[kMaxColorAttachments];
+    for (int i = 0; i < kMaxColorAttachments; ++i)
+        safeColorFmts[i] = VK_FORMAT_UNDEFINED;
+
+    auto is_valid_format = [](VkFormat f) -> bool {
+        const int v = (int)f;
+        // Core VkFormat range (1 .. VK_FORMAT_ASTC_12x12_SFLOAT_BLOCK) plus the
+        // vendor/extension blocks which all start at 1000000000.  Anything else
+        // (0x280-style stack garbage, negative values, ...) is rejected.
+        return (v > 0 && v <= 184) || v >= 1000000000;
+    };
+    for (int i = 0; i < attachCount; ++i) {
+        VkFormat f = (i < color_count) ? color_formats[i] : VK_FORMAT_UNDEFINED;
+        safeColorFmts[i] = is_valid_format(f) ? f : VK_FORMAT_UNDEFINED;
+    }
+    VkFormat fallbackFmt = VK_FORMAT_UNDEFINED;
+    for (int i = 0; i < attachCount; ++i)
+        if (safeColorFmts[i] != VK_FORMAT_UNDEFINED) { fallbackFmt = safeColorFmts[i]; break; }
+    if (fallbackFmt == VK_FORMAT_UNDEFINED && mithril::g_state &&
+        is_valid_format((VkFormat)mithril::g_state->eglDefaultColorFormat))
+        fallbackFmt = (VkFormat)mithril::g_state->eglDefaultColorFormat;
+    if (fallbackFmt == VK_FORMAT_UNDEFINED)
+        fallbackFmt = VK_FORMAT_B8G8R8A8_UNORM;
+    for (int i = 0; i < attachCount; ++i)
+        if (safeColorFmts[i] == VK_FORMAT_UNDEFINED) safeColorFmts[i] = fallbackFmt;
+
     bool effective_blend_enabled = blend_enabled != 0;
-    if (effective_blend_enabled && color_count > 0) {
+    if (effective_blend_enabled && attachCount > 0) {
         // 校验所有颜色附件格式（多附件时任一不支持则禁用 blend）
-        for (int i = 0; i < color_count; ++i) {
-            if (!format_supports_color_attachment_blend(color_formats[i])) {
+        for (int i = 0; i < attachCount; ++i) {
+            if (!format_supports_color_attachment_blend(safeColorFmts[i])) {
                 effective_blend_enabled = false;
                 // 限流日志：每格式仅警告一次（cache 已保证查询一次，
                 // 但 pipeline 创建可能多次走此路径）
                 static std::unordered_map<VkFormat, bool> warned;
-                if (!warned[color_formats[i]]) {
-                    warned[color_formats[i]] = true;
+                if (!warned[safeColorFmts[i]]) {
+                    warned[safeColorFmts[i]] = true;
                     MITHRIL_LOG_WARN("vk", "Root cause X: color attachment format "
                                       "(VkFormat=%d) does not support "
                                       "COLOR_ATTACHMENT_BLEND_BIT, forcing "
                                       "blendEnable=VK_FALSE to avoid illegal "
                                       "pipeline state (VUID-04727)",
-                                      (int)color_formats[i]);
+                                      (int)safeColorFmts[i]);
                 }
                 break;
             }
@@ -850,7 +898,7 @@ VkPipeline get_or_create_pipeline(GLuint program,
     cb.logicOpEnable = VK_FALSE;
     // One blend record per color attachment. A depth-only pipeline has none.
     std::vector<VkPipelineColorBlendAttachmentState> cbAttachments;
-    if (color_count > 0) cbAttachments.assign((size_t)color_count, cbAttach);
+    if (attachCount > 0) cbAttachments.assign((size_t)attachCount, cbAttach);
     cb.attachmentCount = (uint32_t)cbAttachments.size();
     cb.pAttachments = cbAttachments.empty() ? nullptr : cbAttachments.data();
 
@@ -913,12 +961,17 @@ VkPipeline get_or_create_pipeline(GLuint program,
     }
 
     // ---- Dynamic rendering attachment info (Vulkan 1.2 + VK_KHR_dynamic_rendering) ----
-    VkFormat colorFmts[8] = {};
-    for (int i = 0; i < color_count && i < 8; ++i) colorFmts[i] = color_formats[i];
+    // Use the SAME sanitised array/count as VkPipelineColorBlendStateCreateInfo
+    // above.  A mismatch between colorAttachmentCount and blend.attachmentCount,
+    // or an UNDEFINED / junk VkFormat in pColorAttachmentFormats, makes several
+    // drivers (Turnip included) dereference a bad pointer inside
+    // vkCreateGraphicsPipelines instead of returning a VkResult.
     VkPipelineRenderingCreateInfo renderingCI{};
     renderingCI.sType = VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO;
-    renderingCI.colorAttachmentCount = color_count > 0 ? (uint32_t)color_count : 0;
-    renderingCI.pColorAttachmentFormats = color_count > 0 ? colorFmts : nullptr;
+    renderingCI.pNext = nullptr;
+    renderingCI.viewMask = 0;                       // must match VkRenderingInfo::viewMask
+    renderingCI.colorAttachmentCount = (uint32_t)attachCount;
+    renderingCI.pColorAttachmentFormats = attachCount > 0 ? safeColorFmts : nullptr;
     renderingCI.depthAttachmentFormat = depth_format;
     // FIX (root cause O): For packed depth-stencil formats (D32_SFLOAT_S8_UINT,
     // D24_UNORM_S8_UINT), the stencil attachment format MUST match the depth
@@ -958,7 +1011,7 @@ VkPipeline get_or_create_pipeline(GLuint program,
         // that does not match the active render pass is undefined behaviour.
         compatPass = mithril::vk::current_compat_render_pass();
         if (compatPass == VK_NULL_HANDLE) {
-            compatPass = mithril_vk_render_pass_for(colorFmts, color_count, depth_format,
+            compatPass = mithril_vk_render_pass_for(safeColorFmts, attachCount, depth_format,
                                                     ms.rasterizationSamples,
                                                     nullptr, nullptr,
                                                     VK_ATTACHMENT_LOAD_OP_LOAD,
@@ -984,7 +1037,10 @@ VkPipeline get_or_create_pipeline(GLuint program,
     gi.pDepthStencilState = &ds;
     gi.pColorBlendState = &cb;
     gi.pDynamicState = &dyn;
+    // With VkPipelineRenderingCreateInfo in pNext, renderPass MUST be
+    // VK_NULL_HANDLE.  compatPass is only set in the classic branch above.
     gi.renderPass = compatPass;
+    gi.flags = 0;
     gi.subpass = 0;
 
     // Pipeline layout: use the program's reflected layout (built by
@@ -1003,15 +1059,15 @@ VkPipeline get_or_create_pipeline(GLuint program,
         if (s_pipe_probe < 4) {
             ++s_pipe_probe;
             std::string fmts;
-            for (int i = 0; i < color_count && i < 8; ++i) {
+            for (int i = 0; i < attachCount; ++i) {
                 if (i) fmts += ",";
-                fmts += std::to_string((int)colorFmts[i]);
+                fmts += std::to_string((int)safeColorFmts[i]);
             }
             MITHRIL_LOG_WARN("vk",
                 "pipeline create: %s colors=%d fmt=[%s] depth=%u stencil=%u "
                 "renderPass=%p stages=%zu dynStates=%u",
                 b->dynamicRenderingSupported ? "dynamic" : "classic",
-                color_count, fmts.c_str(), (unsigned)depth_format,
+                attachCount, fmts.c_str(), (unsigned)depth_format,
                 (unsigned)renderingCI.stencilAttachmentFormat,
                 (void*)compatPass, stages.size(), dyn.dynamicStateCount);
         }

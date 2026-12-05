@@ -1162,26 +1162,9 @@ bool init_device() {
     // 再降级一次（声称支持但入口取不到 → 走传统路径）。
     bool hasDynamicRendering =
         dynRenderingExt || b->props.apiVersion >= VK_API_VERSION_1_3;
-#if defined(__ANDROID__)
-    // MobileGL keeps Android on classic VkRenderPass/VkFramebuffer for BOTH
-    // the stock Adreno driver (Vulkan 1.1) and Turnip (Vulkan 1.3).  Every
-    // pipeline built with VkPipelineRenderingCreateInfo has crashed inside
-    // vkCreateGraphicsPipelines on two completely unrelated drivers, both
-    // on the first real geometry draw:
-    //   vulkan.adreno.so+0x8e778        (system, si_addr=0xe8)
-    //   libvulkan_freedreno.so+0xae25c4 (Turnip,  si_addr=0x3a0)
-    // Turnip 1.3 reports dynamic rendering as core, so the version gate above
-    // would otherwise select it.  Match the reference implementation and use
-    // the classic path on Android.  iOS / MoltenVK is unchanged.
-    hasDynamicRendering = false;
-    MITHRIL_LOG_INFO("vk",
-        "Android: classic VkRenderPass/VkFramebuffer pipeline path "
-        "(MobileGL-compatible; dynamic rendering disabled)");
-#endif
-    if (hasDynamicRendering && dynRenderingExt) {
+    if (dynRenderingExt) {
         devExts.push_back(VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME);
     } else if (!hasDynamicRendering) {
-#if !defined(__ANDROID__)
         // 不再是硬失败：CommandStream.cpp 的 begin_render_pass /
         // end_render_pass 在无该扩展时改走传统 VkRenderPass + VkFramebuffer
         // （RenderPassCompat.cpp），Pipeline.cpp 也据此把管线挂在真实
@@ -1198,7 +1181,6 @@ bool init_device() {
             VK_VERSION_MINOR(b->props.apiVersion),
             VK_VERSION_PATCH(b->props.apiVersion));
         hasDynamicRendering = false;
-#endif
     }
     // VK_EXT_extended_dynamic_state: vkCmdSetCullMode/FrontFace/DepthTestEnable/
     // DepthWriteEnable/DepthCompareOp etc. without rebuilding pipelines.

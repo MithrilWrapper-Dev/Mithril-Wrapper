@@ -2830,21 +2830,30 @@ void backend_set_viewport(int x, int y, int w, int h, double znear, double zfar)
     // active (rare — the GL frontend normally begins a pass before issuing
     // viewport state), fall back to g_state->viewportH (the GL-tracked
     // viewport height).
-    // MobileGL ComputeGLViewport / GetDefaultFramebufferRectMapping: rectangle
-    // conversion applies ONLY to the default framebuffer, and the conversion
-    // depends on preTransform (identity -> flipY, 180 -> mirrorX, quarter turn
-    // -> no same-axis conversion).  User FBOs keep GL rects verbatim.
-    // Mithril used to flip Y unconditionally for every FBO and every
-    // transform, which desynchronised the viewport from the shader's
-    // PositionYFlip and was a second source of the upside-down frame.
-    const bool isDefaultFbo = mithril::g_state &&
-                              mithril::g_state->currentDrawFBO == 0;
+    // Rect mapping.  Two regimes, deliberately:
+    //
+    // sr == 0 (identity, the macOS E2E case): keep Mithril's ORIGINAL
+    // behaviour byte-for-byte - flipY on EVERY framebuffer, mirrorX never.
+    // 699223e narrowed this to the default FBO to match MobileGL and broke
+    // the E2E (Mithril's user-FBO coordinate convention is not MobileGL's).
+    //
+    // sr != 0 (rotated surfaces, the landscape iOS case): use MobileGL's
+    // GetDefaultFramebufferRectMapping - default FBO only, flipY for
+    // identity-like, mirrorX for 180, none for quarter turns.  This is the
+    // regime the old code never handled correctly.
+    const int sr = surface_rotate_from_swapchain();
     bool flipY = false, mirrorX = false;
-    if (isDefaultFbo) {
-        switch (surface_rotate_from_swapchain()) {
-        case 180:  mirrorX = true; break;
-        case 90: case 270: break;           // no same-axis conversion
-        default:   flipY = true; break;
+    if (sr == 0) {
+        flipY = true;
+    } else {
+        const bool isDefaultFbo = mithril::g_state &&
+                                  mithril::g_state->currentDrawFBO == 0;
+        if (isDefaultFbo) {
+            switch (sr) {
+            case 180:  mirrorX = true; break;
+            case 90: case 270: break;       // no same-axis conversion
+            default:   flipY = true; break;
+            }
         }
     }
     int fbHeight = mithril::vk::encoder_height_for_yflip();
@@ -2883,16 +2892,20 @@ void backend_set_scissor(int x, int y, int w, int h) {
     //
     // Mirrors MobileGL VulkanRenderer's scissor.y = extent.height -
     // glScissor.y - glScissor.height.
-    // Same MobileGL rect mapping as backend_set_viewport: default FBO only,
-    // and keyed off the swapchain preTransform.
-    const bool isDefaultFbo = mithril::g_state &&
-                              mithril::g_state->currentDrawFBO == 0;
+    // Identical two-regime mapping to backend_set_viewport (see its comment).
+    const int sr = surface_rotate_from_swapchain();
     bool flipY = false, mirrorX = false;
-    if (isDefaultFbo) {
-        switch (surface_rotate_from_swapchain()) {
-        case 180:  mirrorX = true; break;
-        case 90: case 270: break;
-        default:   flipY = true; break;
+    if (sr == 0) {
+        flipY = true;                       // E2E-verified legacy behaviour
+    } else {
+        const bool isDefaultFbo = mithril::g_state &&
+                                  mithril::g_state->currentDrawFBO == 0;
+        if (isDefaultFbo) {
+            switch (sr) {
+            case 180:  mirrorX = true; break;
+            case 90: case 270: break;
+            default:   flipY = true; break;
+            }
         }
     }
     int fbHeight = mithril::vk::encoder_height_for_yflip();

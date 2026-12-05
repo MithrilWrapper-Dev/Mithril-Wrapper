@@ -627,23 +627,21 @@ void apply_moltenvk_config() {
     setenv("MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS", "1", 1);
     setenv("MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS", "0", 1);
     setenv("MVK_CONFIG_RESUME_LOST_DEVICE", "1", 1);
-    // MobileGL NEVER touches MVK_CONFIG_SHADER_CONVERSION_FLIP_VERTEX_Y:
-    // grep over its whole Vulkan backend returns zero hits.  MoltenVK's flip
-    // is the Vulkan->Metal axis conversion (Vulkan NDC Y grows DOWN, Metal
-    // grows UP); Mithril's gl_Position.y negation is the separate GL->Vulkan
-    // conversion for default-FBO draws.  They live on different sides of the
-    // Vulkan semantic boundary and do not cancel.
+    // Mithril flips gl_Position.y for default-FBO draws itself.  MoltenVK must
+    // NOT flip as well, or the two cancel and the frame comes out mirrored.
+    // This is a hard requirement of the macOS MoltenVK E2E (which has passed
+    // on every commit before 699223e and broke the moment this was removed).
+    // MobileGL does not set it because its GL->Vulkan conversion path differs;
+    // copying that omission here was a mistake.
     //
-    // Forcing it to 0 here used to be racy: our library constructor only wins
-    // if it runs before MoltenVK latches its config.  On iOS launchers that
-    // dlopen MoltenVK and create a VkInstance first, the env arrived too late,
-    // so the SAME binary behaved differently on iOS and macOS.  Leaving the
-    // MoltenVK default in place makes the behaviour deterministic everywhere,
-    // which is what MobileGL does.  MITHRIL_MVK_FLIP=0/1 restores the old
-    // override explicitly for A/B testing on device.
-    if (const char* mvkFlip = std::getenv("MITHRIL_MVK_FLIP")) {
-        setenv("MVK_CONFIG_SHADER_CONVERSION_FLIP_VERTEX_Y", mvkFlip, 1);
-    }
+    // Set from the library constructor AND again from init_device() so it wins
+    // even when only one of the two paths runs.  MITHRIL_MVK_FLIP=0/1 remains
+    // an explicit A/B switch for iOS launchers that dlopen MoltenVK and create
+    // a VkInstance before our constructor (in that case set the variable in
+    // the launcher's environment instead).
+    const char* mvkFlip = std::getenv("MITHRIL_MVK_FLIP");
+    setenv("MVK_CONFIG_SHADER_CONVERSION_FLIP_VERTEX_Y",
+           mvkFlip ? mvkFlip : "0", 1);
     setenv("MVK_CONFIG_MAX_ACTIVE_METAL_COMMAND_BUFFERS_PER_QUEUE", "2", 1);
     setenv("MVK_CONFIG_VK_SEMAPHORE_SUPPORT_STYLE", "2", 1);
 #endif
@@ -711,19 +709,12 @@ bool init_device() {
     //   remains usable. It does NOT recreate VkDevice; Mithril owns rebuild.
     //   Keeping this enabled avoids needlessly making recoverable faults sticky.
     //
-    // MVK_CONFIG_SHADER_CONVERSION_FLIP_VERTEX_Y: intentionally NOT set.
-    //   MobileGL's Vulkan backend never overrides it either (zero hits in its
-    //   whole source tree).  MoltenVK's flip implements Vulkan's top-left NDC
-    //   on top of Metal's bottom-left NDC; Mithril's gl_Position.y negation is
-    //   the separate GL->Vulkan conversion for default-FBO draws only
-    //   (Shader.cpp inject_position_fixup, flip_y=true).  Overriding the
-    //   MoltenVK default from a library constructor was racy on iOS: the
-    //   launcher may dlopen MoltenVK and create a VkInstance BEFORE our
-    //   constructor runs, so the same binary flipped differently on iOS/macOS.
-    //   Leaving the default in place makes both platforms deterministic.
-    //   Set MITHRIL_MVK_FLIP=0/1 to override explicitly for A/B testing.
-    //   Deep reference: MobileGL GetShaderTransformFlags applies PositionYFlip
-    //   only when currentDrawFBO->IsDefaultFramebuffer(), never globally.
+    // MVK_CONFIG_SHADER_CONVERSION_FLIP_VERTEX_Y=0: MoltenVK's global vertex Y
+    //   flip is DISABLED.  Mithril does the GL->Vulkan flip in the shader for
+    //   default-FBO draws only (Shader.cpp inject_position_fixup, flip_y=true);
+    //   user FBOs keep the non-flipped variant.  Leaving MoltenVK's default
+    //   (TRUE) enabled double-flips the frame and broke the macOS E2E.
+    //   Set MITHRIL_MVK_FLIP=1 to A/B-test the opposite on device.
     //
     // MVK_CONFIG_MAX_ACTIVE_METAL_COMMAND_BUFFERS_PER_QUEUE=2 (深度参考 MobileGL 缺口):
     //   限制每个 queue 同时未完成的 command buffer 数量。MoltenVK 默认

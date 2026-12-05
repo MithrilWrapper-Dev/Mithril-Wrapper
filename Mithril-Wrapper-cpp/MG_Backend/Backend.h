@@ -780,9 +780,9 @@ int backend_render_pass_active(void);
  * iOS). The flip is now unconditional; backend_surface_rotate() supplies the
  * rotation that Shader.cpp composes into the same vertex variant.
  *
- * MoltenVK's own shaderConversionFlipVertexY is left at its default (as in
- * MobileGL), so behaviour no longer depends on library load order.
- * Overridable with MITHRIL_YFLIP=0/1 for A/B testing on device.
+ * MoltenVK's shaderConversionFlipVertexY is forced to 0 by
+ * apply_moltenvk_config(), so Mithril is the only flipper.  A/B switches:
+ * MITHRIL_YFLIP=0/1 and MITHRIL_MVK_FLIP=0/1.
  */
 #ifdef __cplusplus
 extern "C"

@@ -19,6 +19,7 @@
 #include <cstdint>   // uintptr_t (render pass handle mixed into the cache key)
 #include <cstring>
 #include <vector>
+#include <string>
 
 #include <spirv_cross.hpp>
 // spirv_cross.hpp transitively pulls in SPIRV-Cross's bundled spirv.hpp,
@@ -993,6 +994,28 @@ VkPipeline get_or_create_pipeline(GLuint program,
     // process-wide empty layout so vkCreateGraphicsPipelines still succeeds.
     gi.layout = (pr.pipelineLayout != VK_NULL_HANDLE) ? pr.pipelineLayout
                                                       : empty_pipeline_layout();
+
+    // Log the exact arguments on the first few pipeline creations.  A driver
+    // that SIGSEGVs inside vkCreateGraphicsPipelines gives no return code, so
+    // this line is the only record of what was handed to it.
+    {
+        static int s_pipe_probe = 0;
+        if (s_pipe_probe < 4) {
+            ++s_pipe_probe;
+            std::string fmts;
+            for (int i = 0; i < color_count && i < 8; ++i) {
+                if (i) fmts += ",";
+                fmts += std::to_string((int)colorFmts[i]);
+            }
+            MITHRIL_LOG_WARN("vk",
+                "pipeline create: %s colors=%d fmt=[%s] depth=%u stencil=%u "
+                "renderPass=%p stages=%zu dynStates=%u",
+                b->dynamicRenderingSupported ? "dynamic" : "classic",
+                color_count, fmts.c_str(), (unsigned)depth_format,
+                (unsigned)renderingCI.stencilAttachmentFormat,
+                (void*)compatPass, stages.size(), dyn.dynamicStateCount);
+        }
+    }
 
     VkPipeline pipeline = VK_NULL_HANDLE;
     VkResult r = vkCreateGraphicsPipelines(b->device, b->pipelineCache, 1, &gi,

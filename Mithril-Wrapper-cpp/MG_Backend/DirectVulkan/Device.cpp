@@ -1164,15 +1164,37 @@ bool init_device() {
     // became core in Vulkan 1.3, so a 1.3 device is not required to list it in
     // vkEnumerateDeviceExtensionProperties. gating purely on the extension name
     // rejects such a device outright and the renderer never starts.
+    // Diagnostic A/B switch (default OFF, behaviour byte-for-byte unchanged).
+    // MITHRIL_CLASSIC_RENDERPASS=1 forces the classic VkRenderPass/VkFramebuffer
+    // path and bakes cull/frontFace/depth into the static pipeline — the path
+    // MobileGL uses on every device. It exists to isolate Turnip driver crashes
+    // that happen inside vkCreateGraphicsPipelines while the pipeline carries
+    // VkPipelineRenderingCreateInfo + 8 extended dynamic states: on a Turnip
+    // build that DOES advertise dynamic_rendering / extended_dynamic_state we
+    // otherwise always take the Apple-oriented dynamic path. Keeping this as
+    // an explicit env (rather than auto-detecting Turnip) means no device's
+    // behaviour changes until someone opts in.
+    const bool forceClassicRenderPass = [] {
+        const char* v = std::getenv("MITHRIL_CLASSIC_RENDERPASS");
+        return v != nullptr && v[0] == '1';
+    }();
+    if (forceClassicRenderPass) {
+        MITHRIL_LOG_WARN("vk",
+            "MITHRIL_CLASSIC_RENDERPASS=1: forcing classic VkRenderPass/"
+            "VkFramebuffer + baked raster state (diagnostic A/B, not a device "
+            "capability fallback)");
+    }
+
     const bool dynRenderingExt =
         has_extension(devExtProps, VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME);
     // 非 const：init_device 末尾会根据 vkCmdBeginRendering 的实际可解析性
     // 再降级一次（声称支持但入口取不到 → 走传统路径）。
     bool hasDynamicRendering =
-        dynRenderingExt || b->props.apiVersion >= VK_API_VERSION_1_3;
-    if (dynRenderingExt) {
+        (dynRenderingExt || b->props.apiVersion >= VK_API_VERSION_1_3)
+        && !forceClassicRenderPass;
+    if (dynRenderingExt && !forceClassicRenderPass) {
         devExts.push_back(VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME);
-    } else if (!hasDynamicRendering) {
+    } else if (!hasDynamicRendering && !forceClassicRenderPass) {
         // 不再是硬失败：CommandStream.cpp 的 begin_render_pass /
         // end_render_pass 在无该扩展时改走传统 VkRenderPass + VkFramebuffer
         // （RenderPassCompat.cpp），Pipeline.cpp 也据此把管线挂在真实
@@ -1206,10 +1228,11 @@ bool init_device() {
     const bool extDynStateExt =
         has_extension(devExtProps, VK_EXT_EXTENDED_DYNAMIC_STATE_EXTENSION_NAME);
     bool hasExtDynState =
-        extDynStateExt || b->props.apiVersion >= VK_API_VERSION_1_3;
-    if (extDynStateExt) {
+        (extDynStateExt || b->props.apiVersion >= VK_API_VERSION_1_3)
+        && !forceClassicRenderPass;
+    if (extDynStateExt && !forceClassicRenderPass) {
         devExts.push_back(VK_EXT_EXTENDED_DYNAMIC_STATE_EXTENSION_NAME);
-    } else if (!hasExtDynState) {
+    } else if (!hasExtDynState && !forceClassicRenderPass) {
         // 同样不再是硬失败。缺少时剔除模式 / 正面朝向 / 深度测试全部烘进
         // 静态管线（Pipeline.cpp），并且纳入管线缓存键（hash_signature），
         // 所以状态切换仍然生效 —— 只是变成「换管线」而不是「下发动态状态」。

@@ -1,0 +1,10 @@
+{
+  "schema_version":"1.0",
+  "tick":120,
+  "window_width":854,
+  "window_height":480,
+  "gl_vendor":"Mithril-Wrapper (EternityQwQ, yitenchen123)",
+  "gl_renderer":"Apple Paravirtual device (Mithril-Wrapper Core) (Apple Paravirtual device, Vulkan 1.2 (MoltenVK))",
+  "gl_version":"4.6.0 §bMithril-Wrapper§r 1.0, Vulkan (MoltenVK) Backend, GIT@dc8ab5f54a4c65309b4bb068dfc336b0ab5460d4",
+  "red_pixel_ratio":0.0000
+}

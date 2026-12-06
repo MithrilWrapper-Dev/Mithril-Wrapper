@@ -1,0 +1,16 @@
+{
+  "schema_version":"1.0",
+  "git_sha":"dc8ab5f54a4c65309b4bb068dfc336b0ab5460d4",
+  "capture_source":"default-framebuffer glReadPixels (in-world, best of warm window)",
+  "pixel_format":"RGBA8",
+  "width":854,
+  "height":480,
+  "warm_window_ticks":240,
+  "uniform_fill":0.7286,
+  "distinct_colors":539,
+  "gray_stddev":65.6859,
+  "dominant_color":"(0,0,0)",
+  "gl_vendor":"Mithril-Wrapper (EternityQwQ, yitenchen123)",
+  "gl_renderer":"Apple Paravirtual device (Mithril-Wrapper Core) (Apple Paravirtual device, Vulkan 1.2 (MoltenVK))",
+  "gl_version":"4.6.0 §bMithril-Wrapper§r 1.0, Vulkan (MoltenVK) Backend, GIT@dc8ab5f54a4c65309b4bb068dfc336b0ab5460d4"
+}

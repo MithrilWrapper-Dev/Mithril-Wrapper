@@ -1,0 +1,1246 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Fabric Loom: 1.7.3
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Using of the official minecraft mappings is at your own risk!
+Please make sure to read and understand the following license:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# (c) 2020 Microsoft Corporation. These mappings are provided "as-is" and you bear the risk of using them. You may copy and use the mappings for development purposes, but you may not redistribute the mappings complete and unmodified. Microsoft makes no warranties, express or implied, with respect to the mappings provided here.  Use and modification of this document or the source code (in any form) of Minecraft: Java Edition is governed by the Minecraft End User License Agreement available at https://account.mojang.com/documents/minecraft_eula.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+:remapping 50 mods from modImplementation (java-api)
+
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :generateLog4jConfig
+> Task :generateRemapClasspath
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :downloadAssets
+> Task :configureClientLaunch
+> Task :jar
+
+> Task :runClient
+[00:59:51] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.1 with Fabric Loader 0.16.14
+[00:59:51] [main/INFO] (FabricLoader) Loading 55 mods:
+	- fabric-api 0.116.0+1.21.1
+	- fabric-api-base 0.4.42+6573ed8c19
+	- fabric-api-lookup-api-v1 1.6.71+b559734419
+	- fabric-biome-api-v1 13.0.31+d527f9fd19
+	- fabric-block-api-v1 1.0.22+0af3f5a719
+	- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	- fabric-blockrenderlayer-v1 1.1.52+0af3f5a719
+	- fabric-client-tags-api-v1 1.1.15+6573ed8c19
+	- fabric-command-api-v1 1.2.49+f71b366f19
+	- fabric-command-api-v2 2.2.28+6ced4dd919
+	- fabric-commands-v0 0.2.66+df3654b319
+	- fabric-content-registries-v0 8.0.19+b559734419
+	- fabric-convention-tags-v1 2.1.5+7f945d5b19
+	- fabric-convention-tags-v2 2.11.1+a406e79519
+	- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	- fabric-data-attachment-api-v1 1.4.3+a15b7ead19
+	- fabric-data-generation-api-v1 20.2.29+16c4ae2519
+	- fabric-dimensions-v1 4.0.0+6fc22b9919
+	- fabric-entity-events-v1 1.7.0+2122d82819
+	- fabric-events-interaction-v0 0.7.13+ba9dae0619
+	- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	- fabric-gametest-api-v1 2.0.5+6fc22b9919
+	- fabric-item-api-v1 11.1.1+d5debaed19
+	- fabric-item-group-api-v1 4.1.7+def88e3a19
+	- fabric-key-binding-api-v1 1.0.47+0af3f5a719
+	- fabric-keybindings-v0 0.2.45+df3654b319
+	- fabric-lifecycle-events-v1 2.6.0+0865547519
+	- fabric-loot-api-v2 3.0.15+3f89f5a519
+	- fabric-loot-api-v3 1.0.3+3f89f5a519
+	- fabric-message-api-v1 6.0.13+6573ed8c19
+	- fabric-model-loading-api-v1 2.0.0+fe474d6b19
+	- fabric-networking-api-v1 4.3.0+c7469b2119
+	- fabric-object-builder-api-v1 15.2.1+40875a9319
+	- fabric-particles-v1 4.0.2+6573ed8c19
+	- fabric-recipe-api-v1 5.0.14+248df81c19
+	- fabric-registry-sync-v0 5.2.0+34f5d91419
+	- fabric-renderer-api-v1 3.4.0+c705a49c19
+	- fabric-renderer-indigo 1.7.0+c705a49c19
+	- fabric-renderer-registries-v1 3.2.68+df3654b319
+	- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	- fabric-rendering-v0 1.1.71+df3654b319
+	- fabric-rendering-v1 5.0.5+df16efd019
+	- fabric-resource-conditions-api-v1 4.3.0+8dc279b119
+	- fabric-resource-loader-v0 1.3.1+5b5275af19
+	- fabric-screen-api-v1 2.0.25+8b68f1c719
+	- fabric-screen-handler-api-v1 1.3.88+b559734419
+	- fabric-sound-api-v1 1.0.23+6573ed8c19
+	- fabric-transfer-api-v1 5.4.3+c24bd99419
+	- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabricloader 0.16.14
+	- java 21
+	- minecraft 1.21.1
+	- mithril_minecraft_e2e 1.0.0
+	- mixinextras 0.4.1
+[00:59:56] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/Users/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.5+mixin.0.8.7/22f9eb729e216a091673a574a5906dc1b9027fb3/sponge-mixin-0.15.5+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[00:59:56] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[00:59:56] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_17
+[00:59:56] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[00:59:56] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[00:59:57] [Datafixer Bootstrap/INFO] (Minecraft) 226 Datafixer optimizations took 218 milliseconds
+[01:00:01] [Render thread/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[01:00:01] [Render thread/INFO] (Minecraft) Setting user: Player607
+[01:00:02] [Render thread/INFO] (Minecraft) [STDOUT]: [mithril-e2e] onInitializeClient: mod loaded and initializing
+[01:00:02] [Render thread/INFO] (Indigo) [Indigo] Registering Indigo renderer!
+[01:00:02] [Render thread/INFO] (Minecraft) Backend library: LWJGL version 3.3.3-snapshot
+[mithril W 01:00:03.295 init] Build commit: dc8ab5f54a4c65309b4bb068dfc336b0ab5460d4
+[mithril W 01:00:03.452 egl] >> eglGetDisplay
+[mithril W 01:00:03.453 egl] >> eglInitialize
+[mithril W 01:00:04.393 egl] eglInitialize: backend up
+[mithril W 01:00:04.393 egl] >> eglInitialize
+[mithril W 01:00:04.393 egl] >> eglBindAPI
+[mithril W 01:00:04.393 egl] >> eglChooseConfig
+[mithril W 01:00:04.393 egl] eglChooseConfig enter
+[mithril W 01:00:04.393 egl] >> eglCreateWindowSurface
+[mithril W 01:00:04.393 egl] eglCreateWindowSurface enter
+[mithril W 01:00:04.393 egl] ensure_swapchain enter
+[mithril W 01:00:04.394 vk] Swapchain: presentMode=0 (available=2)
+[mithril W 01:00:04.395 egl] eglCreateWindowSurface: swapchain built 854x480
+[mithril W 01:00:04.395 egl] >> eglCreateContext
+[mithril W 01:00:04.395 egl] eglCreateContext enter
+[NEWCTX] ctx=0x600003f18300 state=0x12b317800 share=0x0
+[mithril W 01:00:04.397 egl] >> eglMakeCurrent
+[mithril W 01:00:04.397 egl] eglMakeCurrent enter
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x116b3d04c ?? (+0x116b3d04c)
+[mithril]   #03 0x116b3cf70 ?? (+0x116b3cf70)
+[mithril]   #04 0x116b3d420 ?? (+0x116b3d420)
+[mithril]   #05 0x116b3d420 ?? (+0x116b3d420)
+[mithril]   #06 0x116b3cf70 ?? (+0x116b3cf70)
+[mithril]   #07 0x116b3cf70 ?? (+0x116b3cf70)
+[mithril]   #08 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #09 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #10 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #11 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #12 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #13 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #14 0x116b3d62c ?? (+0x116b3d62c)
+[mithril]   #15 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #16 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #17 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #18 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #19 0x116b38154 ?? (+0x116b38154)
+[mithril]   #20 0x10624e65c /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (_ZN9JavaCalls11call_helperEP9JavaValueRK12methodHandleP17JavaCallArgumentsP10JavaThread+0x3d8)
+[mithril]   #21 0x1062c3024 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (_ZL17jni_invoke_staticP7JNIEnv_P9JavaValueP8_jobject11JNICallTypeP10_jmethodIDP18JNI_ArgumentPusherP10JavaThread+0x170)
+[mithril]   #22 0x1062c6894 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (jni_CallStaticVoidMethod+0x108)
+[mithril]   #23 0x10498f598 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (JavaMain+0x914)
+[mithril]   #24 0x104992214 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (__JVMInit_block_invoke+0x48)
+[mithril]   #25 0x18a3c20dc /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (__NSBLOCKOPERATION_IS_CALLING_OUT_TO_A_BLOCK__+0x18)
+[mithril]   #26 0x18a3c1fa4 /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (-[NSBlockOperation main]+0x60)
+[mithril]   #27 0x18a3c1f3c /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (__NSOPERATION_IS_INVOKING_MAIN__+0x10)
+[mithril]   #28 0x18a3c12ac /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (-[NSOperation start]+0x280)
+[mithril]   #29 0x18a3fc004 /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (__NSThreadPerformPerform+0x108)
+[mithril]   #30 0x188e0f3e4 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__+0x1c)
+[mithril]   #31 0x188e0f378 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRunLoopDoSource0+0xac)
+[mithril]   #32 0x188e0f0e4 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRunLoopDoSources0+0xe8)
+[mithril]   #33 0x188e0dd38 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRunLoopRun+0x348)
+[mithril]   #34 0x188e0d368 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (CFRunLoopRunSpecific+0x23c)
+[mithril]   #35 0x104991944 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (CreateExecutionEnvironment+0x194)
+[mithril]   #36 0x10498d704 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (JLI_Launch+0x480)
+[mithril]   #37 0x10494fba0 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/bin/java (main+0x194)
+[mithril]   #38 0x188982b98 /usr/lib/dyld (start+0x17bc)
+[mithril] end of backtrace
+[mithril W 01:00:05.258 egl] >> eglSwapInterval
+[01:00:05] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, fabric, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-blockrenderlayer-v1, fabric-client-tags-api-v1, fabric-command-api-v1, fabric-command-api-v2, fabric-commands-v0, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-keybindings-v0, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-loot-api-v3, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-renderer-registries-v1, fabric-rendering-data-attachment-v1, fabric-rendering-fluids-v1, fabric-rendering-v0, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-sound-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x1176fd0c4 ?? (+0x1176fd0c4)
+[mithril] end of backtrace
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x1176fb904 ?? (+0x1176fb904)
+[mithril] end of backtrace
+[mithril W 01:00:05.722 vk] pipeline create: dynamic colors=1 fmt=[37] depth=126 stencil=0 renderPass=0x0 stages=2 dynStates=8
+
+[mithril] FATAL: signal 10 (SIGBUS), fault addr 0x1049d0000
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x110116048 ?? (+0x110116048)
+[mithril] end of backtrace
+[01:00:05] [Worker-Main-2/INFO] (Minecraft) Found unifont_all_no_pua-15.1.05.hex, loading
+[mithril W 01:00:05.953 vk] pipeline create: dynamic colors=1 fmt=[37] depth=126 stencil=0 renderPass=0x0 stages=2 dynStates=8
+[mithril W 01:00:06.002 orient] yflip=1 source=mobilegl-parity rotate=0 MVK_FLIP_VERTEX_Y=0
+[mithril W 01:00:06.002 vk] pipeline create: dynamic colors=1 fmt=[44] depth=130 stencil=130 renderPass=0x0 stages=2 dynStates=8
+[01:00:06] [Worker-Main-2/INFO] (Minecraft) Found unifont_jp_patch-15.1.05.hex, loading
+[mithril W 01:00:06.323 egl] >> eglSwapBuffers
+[mithril W 01:00:06.323 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 10 (SIGBUS), fault addr 0x1049d0000
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117802f24 ?? (+0x117802f24)
+[mithril] end of backtrace
+[mithril W 01:00:06.570 vk-diag] B1 present frame #1 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:06.607 egl] >> eglSwapBuffers
+[mithril W 01:00:06.607 egl] eglSwapBuffers enter
+[mithril W 01:00:06.623 vk-diag] B1 present frame #2 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:06.648 egl] >> eglSwapBuffers
+[mithril W 01:00:06.648 egl] eglSwapBuffers enter
+[mithril W 01:00:06.651 vk-diag] B1 present frame #3 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:06.668 egl] >> eglSwapBuffers
+[mithril W 01:00:06.668 egl] eglSwapBuffers enter
+[mithril W 01:00:06.670 vk-diag] B1 present frame #4 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:06.707 egl] >> eglSwapBuffers
+[mithril W 01:00:06.707 egl] eglSwapBuffers enter
+[mithril W 01:00:06.709 vk-diag] B1 present frame #5 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:06.741 egl] >> eglSwapBuffers
+[mithril W 01:00:06.741 egl] eglSwapBuffers enter
+[mithril W 01:00:06.743 vk-diag] B1 present frame #6 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:06.773 egl] >> eglSwapBuffers
+[mithril W 01:00:06.773 egl] eglSwapBuffers enter
+[mithril W 01:00:06.776 vk-diag] B1 present frame #7 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:06.802 egl] >> eglSwapBuffers
+[mithril W 01:00:06.802 egl] eglSwapBuffers enter
+[mithril W 01:00:06.804 vk-diag] B1 present frame #8 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:06.876 egl] >> eglSwapBuffers
+[mithril W 01:00:06.876 egl] eglSwapBuffers enter
+[mithril W 01:00:06.879 vk-diag] B1 present frame #9 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:06.885 egl] >> eglSwapBuffers
+[mithril W 01:00:06.885 egl] eglSwapBuffers enter
+[mithril W 01:00:06.887 vk-diag] B1 present frame #10 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:06.913 egl] >> eglSwapBuffers
+[mithril W 01:00:06.913 egl] eglSwapBuffers enter
+[mithril W 01:00:06.915 vk-diag] B1 present frame #11 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:06.943 egl] >> eglSwapBuffers
+[mithril W 01:00:06.943 egl] eglSwapBuffers enter
+[mithril W 01:00:06.945 vk-diag] B1 present frame #12 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:06.971 egl] >> eglSwapBuffers
+[mithril W 01:00:06.971 egl] eglSwapBuffers enter
+[mithril W 01:00:06.974 vk-diag] B1 present frame #13 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:06.996 egl] >> eglSwapBuffers
+[mithril W 01:00:06.996 egl] eglSwapBuffers enter
+[mithril W 01:00:06.998 vk-diag] B1 present frame #14 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:07.021 egl] >> eglSwapBuffers
+[mithril W 01:00:07.021 egl] eglSwapBuffers enter
+[mithril W 01:00:07.024 vk-diag] B1 present frame #15 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:07.046 egl] >> eglSwapBuffers
+[mithril W 01:00:07.046 egl] eglSwapBuffers enter
+[mithril W 01:00:07.048 vk-diag] B1 present frame #16 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:07.073 egl] >> eglSwapBuffers
+[mithril W 01:00:07.073 egl] eglSwapBuffers enter
+[mithril W 01:00:07.077 vk-diag] B1 present frame #17 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:07.105 egl] >> eglSwapBuffers
+[mithril W 01:00:07.105 egl] eglSwapBuffers enter
+[mithril W 01:00:07.108 vk-diag] B1 present frame #18 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:07.130 egl] >> eglSwapBuffers
+[mithril W 01:00:07.131 egl] eglSwapBuffers enter
+[mithril W 01:00:07.133 vk-diag] B1 present frame #19 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:07.173 egl] >> eglSwapBuffers
+[mithril W 01:00:07.173 egl] eglSwapBuffers enter
+[mithril W 01:00:07.175 vk-diag] B1 present frame #20 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:07.178 egl] >> eglSwapBuffers
+[mithril W 01:00:07.178 egl] eglSwapBuffers enter
+[mithril W 01:00:07.180 vk-diag] B1 present frame #21 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:07.221 egl] >> eglSwapBuffers
+[mithril W 01:00:07.221 egl] eglSwapBuffers enter
+[mithril W 01:00:07.229 vk-diag] B1 present frame #22 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[01:00:07] [Render thread/WARN] (Minecraft) Missing sound for event: minecraft:item.goat_horn.play
+[01:00:07] [Render thread/WARN] (Minecraft) Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[01:00:07] [Render thread/INFO] (Minecraft) OpenAL initialized on device Apple Virtual Sound Device
+[01:00:07] [Render thread/INFO] (Minecraft) Sound engine started
+[01:00:07] [Render thread/INFO] (Minecraft) Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[01:00:07] [Render thread/INFO] (Minecraft) Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[01:00:07] [Render thread/INFO] (Minecraft) Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[01:00:07] [Render thread/INFO] (Minecraft) Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[01:00:07] [Render thread/INFO] (Minecraft) Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[01:00:07] [Render thread/INFO] (Minecraft) Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[01:00:07] [Render thread/INFO] (Minecraft) Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[01:00:07] [Render thread/INFO] (Minecraft) Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[01:00:07] [Render thread/INFO] (Minecraft) Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[01:00:08] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[01:00:08] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[01:00:08] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[01:00:08] [Render thread/INFO] (Minecraft) Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[01:00:08] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[mithril W 01:00:08.481 vk] pipeline create: dynamic colors=1 fmt=[37] depth=126 stencil=0 renderPass=0x0 stages=2 dynStates=8
+[mithril W 01:00:08.520 egl] >> eglSwapBuffers
+[mithril W 01:00:08.520 egl] eglSwapBuffers enter
+[mithril W 01:00:08.531 vk-diag] B1 present frame #23 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:08.546 egl] >> eglSwapBuffers
+[mithril W 01:00:08.546 egl] eglSwapBuffers enter
+[mithril W 01:00:08.729 vk-diag] B1 present frame #24 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:08.789 egl] >> eglSwapBuffers
+[mithril W 01:00:08.789 egl] eglSwapBuffers enter
+[mithril W 01:00:08.795 vk-diag] B1 present frame #25 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:08.805 egl] >> eglSwapBuffers
+[mithril W 01:00:08.805 egl] eglSwapBuffers enter
+[mithril W 01:00:08.808 vk-diag] B1 present frame #26 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:08.837 egl] >> eglSwapBuffers
+[mithril W 01:00:08.837 egl] eglSwapBuffers enter
+[mithril W 01:00:08.839 vk-diag] B1 present frame #27 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:08.867 egl] >> eglSwapBuffers
+[mithril W 01:00:08.867 egl] eglSwapBuffers enter
+[mithril W 01:00:08.870 vk-diag] B1 present frame #28 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:08.899 egl] >> eglSwapBuffers
+[mithril W 01:00:08.899 egl] eglSwapBuffers enter
+[mithril W 01:00:08.901 vk-diag] B1 present frame #29 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:08.934 egl] >> eglSwapBuffers
+[mithril W 01:00:08.934 egl] eglSwapBuffers enter
+[mithril W 01:00:08.937 vk-diag] B1 present frame #30 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:08.965 egl] >> eglSwapBuffers
+[mithril W 01:00:08.965 egl] eglSwapBuffers enter
+[mithril W 01:00:08.968 vk-diag] B1 present frame #31 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:08.992 egl] >> eglSwapBuffers
+[mithril W 01:00:08.992 egl] eglSwapBuffers enter
+[mithril W 01:00:08.995 vk-diag] B1 present frame #32 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.023 egl] >> eglSwapBuffers
+[mithril W 01:00:09.023 egl] eglSwapBuffers enter
+[mithril W 01:00:09.027 vk-diag] B1 present frame #33 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.059 egl] >> eglSwapBuffers
+[mithril W 01:00:09.059 egl] eglSwapBuffers enter
+[mithril W 01:00:09.062 vk-diag] B1 present frame #34 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.090 egl] >> eglSwapBuffers
+[mithril W 01:00:09.090 egl] eglSwapBuffers enter
+[mithril W 01:00:09.094 vk-diag] B1 present frame #35 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.124 egl] >> eglSwapBuffers
+[mithril W 01:00:09.124 egl] eglSwapBuffers enter
+[mithril W 01:00:09.128 vk-diag] B1 present frame #36 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.157 egl] >> eglSwapBuffers
+[mithril W 01:00:09.157 egl] eglSwapBuffers enter
+[mithril W 01:00:09.161 vk-diag] B1 present frame #37 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.209 egl] >> eglSwapBuffers
+[mithril W 01:00:09.209 egl] eglSwapBuffers enter
+[mithril W 01:00:09.213 vk-diag] B1 present frame #38 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.255 egl] >> eglSwapBuffers
+[mithril W 01:00:09.255 egl] eglSwapBuffers enter
+[mithril W 01:00:09.257 vk-diag] B1 present frame #39 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.259 egl] >> eglSwapBuffers
+[mithril W 01:00:09.259 egl] eglSwapBuffers enter
+[mithril W 01:00:09.261 vk-diag] B1 present frame #40 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.289 egl] >> eglSwapBuffers
+[mithril W 01:00:09.289 egl] eglSwapBuffers enter
+[mithril W 01:00:09.291 vk-diag] B1 present frame #41 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.313 egl] >> eglSwapBuffers
+[mithril W 01:00:09.313 egl] eglSwapBuffers enter
+[mithril W 01:00:09.315 vk-diag] B1 present frame #42 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.338 egl] >> eglSwapBuffers
+[mithril W 01:00:09.338 egl] eglSwapBuffers enter
+[mithril W 01:00:09.340 vk-diag] B1 present frame #43 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.363 egl] >> eglSwapBuffers
+[mithril W 01:00:09.363 egl] eglSwapBuffers enter
+[mithril W 01:00:09.366 vk-diag] B1 present frame #44 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.388 egl] >> eglSwapBuffers
+[mithril W 01:00:09.388 egl] eglSwapBuffers enter
+[mithril W 01:00:09.390 vk-diag] B1 present frame #45 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.413 egl] >> eglSwapBuffers
+[mithril W 01:00:09.413 egl] eglSwapBuffers enter
+[mithril W 01:00:09.416 vk-diag] B1 present frame #46 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.438 egl] >> eglSwapBuffers
+[mithril W 01:00:09.438 egl] eglSwapBuffers enter
+[mithril W 01:00:09.440 vk-diag] B1 present frame #47 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.465 egl] >> eglSwapBuffers
+[mithril W 01:00:09.465 egl] eglSwapBuffers enter
+[mithril W 01:00:09.468 vk-diag] B1 present frame #48 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:09.497 egl] >> eglSwapBuffers
+[mithril W 01:00:09.497 egl] eglSwapBuffers enter
+[mithril W 01:00:09.500 vk-diag] B1 present frame #49 clearColor=(0.937 0.196 0.239 1.000) draws=8
+[mithril W 01:00:10.128 egl] >> eglSwapBuffers
+[mithril W 01:00:10.128 egl] eglSwapBuffers enter
+[mithril W 01:00:10.178 vk-diag] B1 present frame #50 clearColor=(0.000 0.000 0.000 0.000) draws=63
+[mithril W 01:00:10.216 egl] >> eglSwapBuffers
+[mithril W 01:00:10.216 egl] eglSwapBuffers enter
+[mithril W 01:00:10.227 vk-diag] B1 present frame #51 clearColor=(0.000 0.000 0.000 0.000) draws=63
+[mithril W 01:00:10.252 egl] >> eglSwapBuffers
+[mithril W 01:00:10.252 egl] eglSwapBuffers enter
+[mithril W 01:00:10.261 vk-diag] B1 present frame #52 clearColor=(0.000 0.000 0.000 0.000) draws=63
+[mithril W 01:00:10.274 egl] >> eglSwapBuffers
+[mithril W 01:00:10.274 egl] eglSwapBuffers enter
+[mithril W 01:00:10.282 vk-diag] B1 present frame #53 clearColor=(0.000 0.000 0.000 0.000) draws=63
+[mithril W 01:00:10.304 egl] >> eglSwapBuffers
+[mithril W 01:00:10.304 egl] eglSwapBuffers enter
+[mithril W 01:00:10.313 vk-diag] B1 present frame #54 clearColor=(0.000 0.000 0.000 0.000) draws=63
+[mithril W 01:00:10.321 egl] >> eglSwapBuffers
+[mithril W 01:00:10.321 egl] eglSwapBuffers enter
+[mithril W 01:00:10.330 vk-diag] B1 present frame #55 clearColor=(0.000 0.000 0.000 0.000) draws=63
+[mithril W 01:00:10.345 egl] >> eglSwapBuffers
+[mithril W 01:00:10.345 egl] eglSwapBuffers enter
+[mithril W 01:00:10.353 vk-diag] B1 present frame #56 clearColor=(0.000 0.000 0.000 0.000) draws=63
+[mithril W 01:00:10.371 egl] >> eglSwapBuffers
+[mithril W 01:00:10.371 egl] eglSwapBuffers enter
+[mithril W 01:00:10.379 vk-diag] B1 present frame #57 clearColor=(0.000 0.000 0.000 0.000) draws=63
+[mithril W 01:00:10.417 egl] >> eglSwapBuffers
+[mithril W 01:00:10.418 egl] eglSwapBuffers enter
+[mithril W 01:00:10.431 vk-diag] B1 present frame #58 clearColor=(0.000 0.000 0.000 0.000) draws=63
+[mithril W 01:00:10.462 egl] >> eglSwapBuffers
+[mithril W 01:00:10.462 egl] eglSwapBuffers enter
+[mithril W 01:00:10.470 vk-diag] B1 present frame #59 clearColor=(0.000 0.000 0.000 0.000) draws=63
+[mithril W 01:00:10.484 egl] >> eglSwapBuffers
+[mithril W 01:00:10.484 egl] eglSwapBuffers enter
+[mithril W 01:00:10.493 vk-diag] B1 present frame #60 clearColor=(0.000 0.000 0.000 0.000) draws=63
+[mithril W 01:00:10.501 egl] >> eglSwapBuffers
+[mithril W 01:00:10.501 egl] eglSwapBuffers enter
+[mithril W 01:00:10.519 egl] >> eglSwapBuffers
+[mithril W 01:00:10.519 egl] eglSwapBuffers enter
+[mithril W 01:00:10.539 egl] >> eglSwapBuffers
+[mithril W 01:00:10.539 egl] eglSwapBuffers enter
+[mithril W 01:00:10.572 egl] >> eglSwapBuffers
+[mithril W 01:00:10.572 egl] eglSwapBuffers enter
+[mithril W 01:00:10.609 egl] >> eglSwapBuffers
+[mithril W 01:00:10.609 egl] eglSwapBuffers enter
+[mithril W 01:00:10.648 egl] >> eglSwapBuffers
+[mithril W 01:00:10.648 egl] eglSwapBuffers enter
+[mithril W 01:00:10.688 egl] >> eglSwapBuffers
+[mithril W 01:00:10.688 egl] eglSwapBuffers enter
+[mithril W 01:00:10.723 egl] >> eglSwapBuffers
+[mithril W 01:00:10.723 egl] eglSwapBuffers enter
+[mithril W 01:00:10.743 egl] >> eglSwapBuffers
+[mithril W 01:00:10.743 egl] eglSwapBuffers enter
+[mithril W 01:00:10.761 egl] >> eglSwapBuffers
+[mithril W 01:00:10.761 egl] eglSwapBuffers enter
+[mithril W 01:00:10.809 egl] >> eglSwapBuffers
+[mithril W 01:00:10.809 egl] eglSwapBuffers enter
+[mithril W 01:00:10.824 egl] >> eglSwapBuffers
+[mithril W 01:00:10.824 egl] eglSwapBuffers enter
+[mithril W 01:00:10.840 egl] >> eglSwapBuffers
+[mithril W 01:00:10.840 egl] eglSwapBuffers enter
+[mithril W 01:00:10.870 egl] >> eglSwapBuffers
+[mithril W 01:00:10.870 egl] eglSwapBuffers enter
+[mithril W 01:00:10.905 egl] >> eglSwapBuffers
+[mithril W 01:00:10.905 egl] eglSwapBuffers enter
+[mithril W 01:00:10.953 egl] >> eglSwapBuffers
+[mithril W 01:00:10.953 egl] eglSwapBuffers enter
+[mithril W 01:00:10.967 egl] >> eglSwapBuffers
+[mithril W 01:00:10.967 egl] eglSwapBuffers enter
+[mithril W 01:00:11.001 egl] >> eglSwapBuffers
+[mithril W 01:00:11.001 egl] eglSwapBuffers enter
+[mithril W 01:00:11.036 egl] >> eglSwapBuffers
+[mithril W 01:00:11.036 egl] eglSwapBuffers enter
+[mithril W 01:00:11.062 egl] >> eglSwapBuffers
+[mithril W 01:00:11.062 egl] eglSwapBuffers enter
+[mithril W 01:00:11.094 egl] >> eglSwapBuffers
+[mithril W 01:00:11.094 egl] eglSwapBuffers enter
+[mithril W 01:00:11.120 egl] >> eglSwapBuffers
+[mithril W 01:00:11.120 egl] eglSwapBuffers enter
+[mithril W 01:00:11.173 egl] >> eglSwapBuffers
+[mithril W 01:00:11.173 egl] eglSwapBuffers enter
+[mithril W 01:00:11.186 egl] >> eglSwapBuffers
+[mithril W 01:00:11.186 egl] eglSwapBuffers enter
+[mithril W 01:00:11.214 egl] >> eglSwapBuffers
+[mithril W 01:00:11.214 egl] eglSwapBuffers enter
+[mithril W 01:00:11.255 egl] >> eglSwapBuffers
+[mithril W 01:00:11.255 egl] eglSwapBuffers enter
+[mithril W 01:00:11.288 egl] >> eglSwapBuffers
+[mithril W 01:00:11.288 egl] eglSwapBuffers enter
+[mithril W 01:00:11.327 egl] >> eglSwapBuffers
+[mithril W 01:00:11.327 egl] eglSwapBuffers enter
+[mithril W 01:00:11.362 egl] >> eglSwapBuffers
+[mithril W 01:00:11.362 egl] eglSwapBuffers enter
+[mithril W 01:00:11.422 egl] >> eglSwapBuffers
+[mithril W 01:00:11.422 egl] eglSwapBuffers enter
+[mithril W 01:00:11.455 egl] >> eglSwapBuffers
+[mithril W 01:00:11.455 egl] eglSwapBuffers enter
+[mithril W 01:00:11.484 egl] >> eglSwapBuffers
+[mithril W 01:00:11.484 egl] eglSwapBuffers enter
+[mithril W 01:00:11.544 egl] >> eglSwapBuffers
+[mithril W 01:00:11.544 egl] eglSwapBuffers enter
+[mithril W 01:00:11.590 egl] >> eglSwapBuffers
+[mithril W 01:00:11.590 egl] eglSwapBuffers enter
+[mithril W 01:00:11.607 egl] >> eglSwapBuffers
+[mithril W 01:00:11.607 egl] eglSwapBuffers enter
+[mithril W 01:00:11.660 egl] >> eglSwapBuffers
+[mithril W 01:00:11.660 egl] eglSwapBuffers enter
+[mithril W 01:00:11.700 egl] >> eglSwapBuffers
+[mithril W 01:00:11.700 egl] eglSwapBuffers enter
+[mithril W 01:00:11.772 egl] >> eglSwapBuffers
+[mithril W 01:00:11.772 egl] eglSwapBuffers enter
+[mithril W 01:00:11.810 egl] >> eglSwapBuffers
+[mithril W 01:00:11.810 egl] eglSwapBuffers enter
+[mithril W 01:00:11.869 egl] >> eglSwapBuffers
+[mithril W 01:00:11.869 egl] eglSwapBuffers enter
+[mithril W 01:00:11.907 egl] >> eglSwapBuffers
+[mithril W 01:00:11.907 egl] eglSwapBuffers enter
+[mithril W 01:00:11.942 egl] >> eglSwapBuffers
+[mithril W 01:00:11.942 egl] eglSwapBuffers enter
+[mithril W 01:00:12.016 egl] >> eglSwapBuffers
+[mithril W 01:00:12.016 egl] eglSwapBuffers enter
+[mithril W 01:00:12.062 egl] >> eglSwapBuffers
+[mithril W 01:00:12.062 egl] eglSwapBuffers enter
+[mithril W 01:00:12.090 egl] >> eglSwapBuffers
+[mithril W 01:00:12.090 egl] eglSwapBuffers enter
+[mithril W 01:00:12.122 egl] >> eglSwapBuffers
+[mithril W 01:00:12.122 egl] eglSwapBuffers enter
+[mithril W 01:00:12.136 egl] >> eglSwapBuffers
+[mithril W 01:00:12.136 egl] eglSwapBuffers enter
+[mithril W 01:00:12.174 egl] >> eglSwapBuffers
+[mithril W 01:00:12.174 egl] eglSwapBuffers enter
+[mithril W 01:00:12.195 egl] >> eglSwapBuffers
+[mithril W 01:00:12.195 egl] eglSwapBuffers enter
+[mithril W 01:00:12.211 egl] >> eglSwapBuffers
+[mithril W 01:00:12.211 egl] eglSwapBuffers enter
+[mithril W 01:00:12.246 egl] >> eglSwapBuffers
+[mithril W 01:00:12.246 egl] eglSwapBuffers enter
+[mithril W 01:00:12.300 egl] >> eglSwapBuffers
+[mithril W 01:00:12.300 egl] eglSwapBuffers enter
+[mithril W 01:00:12.329 egl] >> eglSwapBuffers
+[mithril W 01:00:12.329 egl] eglSwapBuffers enter
+[mithril W 01:00:12.344 egl] >> eglSwapBuffers
+[mithril W 01:00:12.344 egl] eglSwapBuffers enter
+[mithril W 01:00:12.376 egl] >> eglSwapBuffers
+[mithril W 01:00:12.376 egl] eglSwapBuffers enter
+[mithril W 01:00:12.414 egl] >> eglSwapBuffers
+[mithril W 01:00:12.414 egl] eglSwapBuffers enter
+[mithril W 01:00:12.428 egl] >> eglSwapBuffers
+[mithril W 01:00:12.428 egl] eglSwapBuffers enter
+[mithril W 01:00:12.466 egl] >> eglSwapBuffers
+[mithril W 01:00:12.466 egl] eglSwapBuffers enter
+[mithril W 01:00:12.503 egl] >> eglSwapBuffers
+[mithril W 01:00:12.503 egl] eglSwapBuffers enter
+[01:00:12] [Render thread/INFO] (Minecraft) [STDOUT]: [mithril-e2e] menu OK; red_pixel_ratio=0.0
+[mithril W 01:00:12.546 egl] >> eglSwapBuffers
+[mithril W 01:00:12.546 egl] eglSwapBuffers enter
+[mithril W 01:00:12.550 vk-diag] B1 present frame #120 clearColor=(0.000 0.000 0.000 0.000) draws=39
+[01:00:13] [Render thread/INFO] (Minecraft) Loaded 1290 recipes
+[01:00:13] [Render thread/INFO] (Minecraft) Loaded 1399 advancements
+[01:00:13] [Render thread/INFO] (Minecraft) [STDOUT]: [mithril-e2e] phase -> OPEN_CREATE
+[mithril W 01:00:13.861 egl] >> eglSwapBuffers
+[mithril W 01:00:13.861 egl] eglSwapBuffers enter
+[mithril W 01:00:13.908 egl] >> eglSwapBuffers
+[mithril W 01:00:13.908 egl] eglSwapBuffers enter
+[mithril W 01:00:13.943 egl] >> eglSwapBuffers
+[mithril W 01:00:13.943 egl] eglSwapBuffers enter
+[01:00:14] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 868.2 μs
+[01:00:14] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 1.21.1
+[01:00:14] [Server thread/INFO] (Minecraft) Generating keypair
+[mithril W 01:00:14.138 egl] >> eglSwapBuffers
+[mithril W 01:00:14.138 egl] eglSwapBuffers enter
+2026-12-06 01:00:14.310 java[6147:21146] forwardInvocation: <NSInvocation: 0x60000280d980>
+2026-12-06 01:00:14.310 java[6147:21146] Before CallBooleanMethod
+2026-12-06 01:00:14.311 java[6147:21146] After CallBooleanMethod
+[mithril W 01:00:14.311 egl] >> eglSwapBuffers
+[mithril W 01:00:14.311 egl] eglSwapBuffers enter
+[mithril W 01:00:14.413 egl] >> eglSwapBuffers
+[mithril W 01:00:14.413 egl] eglSwapBuffers enter
+[mithril W 01:00:14.578 egl] >> eglSwapBuffers
+[mithril W 01:00:14.578 egl] eglSwapBuffers enter
+[mithril W 01:00:14.689 egl] >> eglSwapBuffers
+[mithril W 01:00:14.689 egl] eglSwapBuffers enter
+[mithril W 01:00:14.837 egl] >> eglSwapBuffers
+[mithril W 01:00:14.837 egl] eglSwapBuffers enter
+[mithril W 01:00:14.894 egl] >> eglSwapBuffers
+[mithril W 01:00:14.894 egl] eglSwapBuffers enter
+[mithril W 01:00:14.934 egl] >> eglSwapBuffers
+[mithril W 01:00:14.934 egl] eglSwapBuffers enter
+[mithril W 01:00:15.015 egl] >> eglSwapBuffers
+[mithril W 01:00:15.015 egl] eglSwapBuffers enter
+[mithril W 01:00:15.164 egl] >> eglSwapBuffers
+[mithril W 01:00:15.164 egl] eglSwapBuffers enter
+[mithril W 01:00:15.305 vk] vkAllocateDescriptorSets failed (program 15, slot 0, gen 134) — descriptor pool exhausted; growing a secondary pool (log 1)
+[mithril W 01:00:15.309 egl] >> eglSwapBuffers
+[mithril W 01:00:15.309 egl] eglSwapBuffers enter
+[mithril W 01:00:15.352 vk] vkAllocateDescriptorSets failed (program 15, slot 1, gen 135) — descriptor pool exhausted; growing a secondary pool (log 2)
+[mithril W 01:00:15.355 egl] >> eglSwapBuffers
+[mithril W 01:00:15.355 egl] eglSwapBuffers enter
+[mithril W 01:00:15.393 egl] >> eglSwapBuffers
+[mithril W 01:00:15.393 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 10 (SIGBUS), fault addr 0x1049d0000
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x1176bb820 ?? (+0x1176bb820)
+[mithril] end of backtrace
+
+[mithril] FATAL: signal 10 (SIGBUS), fault addr 0x1049d0000
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x11752dd20 ?? (+0x11752dd20)
+[mithril] end of backtrace
+[mithril W 01:00:15.496 egl] >> eglSwapBuffers
+[mithril W 01:00:15.496 egl] eglSwapBuffers enter
+[mithril W 01:00:15.555 egl] >> eglSwapBuffers
+[mithril W 01:00:15.555 egl] eglSwapBuffers enter
+[mithril W 01:00:15.771 egl] >> eglSwapBuffers
+[mithril W 01:00:15.772 egl] eglSwapBuffers enter
+[mithril W 01:00:15.876 egl] >> eglSwapBuffers
+[mithril W 01:00:15.876 egl] eglSwapBuffers enter
+[mithril W 01:00:16.063 egl] >> eglSwapBuffers
+[mithril W 01:00:16.063 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 10 (SIGBUS), fault addr 0x1049d0000
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x11752dd20 ?? (+0x11752dd20)
+[mithril] end of backtrace
+[mithril W 01:00:16.220 egl] >> eglSwapBuffers
+[mithril W 01:00:16.220 egl] eglSwapBuffers enter
+[mithril W 01:00:16.348 egl] >> eglSwapBuffers
+[mithril W 01:00:16.348 egl] eglSwapBuffers enter
+[mithril W 01:00:16.451 egl] >> eglSwapBuffers
+[mithril W 01:00:16.451 egl] eglSwapBuffers enter
+[mithril W 01:00:16.638 egl] >> eglSwapBuffers
+[mithril W 01:00:16.638 egl] eglSwapBuffers enter
+[mithril W 01:00:16.885 egl] >> eglSwapBuffers
+[mithril W 01:00:16.885 egl] eglSwapBuffers enter
+[mithril W 01:00:17.051 egl] >> eglSwapBuffers
+[mithril W 01:00:17.051 egl] eglSwapBuffers enter
+[mithril W 01:00:17.156 egl] >> eglSwapBuffers
+[mithril W 01:00:17.156 egl] eglSwapBuffers enter
+[mithril W 01:00:17.343 egl] >> eglSwapBuffers
+[mithril W 01:00:17.343 egl] eglSwapBuffers enter
+[mithril W 01:00:17.440 egl] >> eglSwapBuffers
+[mithril W 01:00:17.440 egl] eglSwapBuffers enter
+[mithril W 01:00:17.565 egl] >> eglSwapBuffers
+[mithril W 01:00:17.565 egl] eglSwapBuffers enter
+[mithril W 01:00:17.627 egl] >> eglSwapBuffers
+[mithril W 01:00:17.627 egl] eglSwapBuffers enter
+[mithril W 01:00:17.754 egl] >> eglSwapBuffers
+[mithril W 01:00:17.754 egl] eglSwapBuffers enter
+[mithril W 01:00:17.976 egl] >> eglSwapBuffers
+[mithril W 01:00:17.976 egl] eglSwapBuffers enter
+[mithril W 01:00:18.083 egl] >> eglSwapBuffers
+[mithril W 01:00:18.083 egl] eglSwapBuffers enter
+[mithril W 01:00:18.141 egl] >> eglSwapBuffers
+[mithril W 01:00:18.141 egl] eglSwapBuffers enter
+[mithril W 01:00:18.284 egl] >> eglSwapBuffers
+[mithril W 01:00:18.284 egl] eglSwapBuffers enter
+[mithril W 01:00:18.356 egl] >> eglSwapBuffers
+[mithril W 01:00:18.356 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x116b3cf70 ?? (+0x116b3cf70)
+[mithril] end of backtrace
+[mithril W 01:00:18.510 egl] >> eglSwapBuffers
+[mithril W 01:00:18.510 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 10 (SIGBUS), fault addr 0x1049d0000
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x116b3d420 ?? (+0x116b3d420)
+[mithril]   #03 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #04 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #05 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #06 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #07 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #08 0x116b3d62c ?? (+0x116b3d62c)
+[mithril]   #09 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #10 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #11 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #12 0x110826978 ?? (+0x110826978)
+[mithril]   #13 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #14 0x116b3d62c ?? (+0x116b3d62c)
+[mithril]   #15 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #16 0x116b3d62c ?? (+0x116b3d62c)
+[mithril]   #17 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #18 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #19 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #20 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #21 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #22 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #23 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #24 0x116b3d62c ?? (+0x116b3d62c)
+[mithril]   #25 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #26 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #27 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #28 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #29 0x116b38154 ?? (+0x116b38154)
+[mithril]   #30 0x10624e65c /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (_ZN9JavaCalls11call_helperEP9JavaValueRK12methodHandleP17JavaCallArgumentsP10JavaThread+0x3d8)
+[mithril]   #31 0x1062c3024 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (_ZL17jni_invoke_staticP7JNIEnv_P9JavaValueP8_jobject11JNICallTypeP10_jmethodIDP18JNI_ArgumentPusherP10JavaThread+0x170)
+[mithril]   #32 0x1062c6894 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (jni_CallStaticVoidMethod+0x108)
+[mithril]   #33 0x10498f598 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (JavaMain+0x914)
+[mithril]   #34 0x104992214 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (__JVMInit_block_invoke+0x48)
+[mithril]   #35 0x18a3c20dc /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (__NSBLOCKOPERATION_IS_CALLING_OUT_TO_A_BLOCK__+0x18)
+[mithril]   #36 0x18a3c1fa4 /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (-[NSBlockOperation main]+0x60)
+[mithril]   #37 0x18a3c1f3c /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (__NSOPERATION_IS_INVOKING_MAIN__+0x10)
+[mithril]   #38 0x18a3c12ac /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (-[NSOperation start]+0x280)
+[mithril]   #39 0x18a3fc004 /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (__NSThreadPerformPerform+0x108)
+[mithril]   #40 0x188e0f3e4 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__+0x1c)
+[mithril]   #41 0x188e0f378 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRunLoopDoSource0+0xac)
+[mithril]   #42 0x188e0f0e4 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRunLoopDoSources0+0xe8)
+[mithril]   #43 0x188e0dd38 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRunLoopRun+0x348)
+[mithril]   #44 0x188e0d368 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (CFRunLoopRunSpecific+0x23c)
+[mithril]   #45 0x104991944 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (CreateExecutionEnvironment+0x194)
+[mithril]   #46 0x10498d704 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (JLI_Launch+0x480)
+[mithril]   #47 0x10494fba0 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/bin/java (main+0x194)
+[mithril] end of backtrace
+[mithril W 01:00:18.645 egl] >> eglSwapBuffers
+[mithril W 01:00:18.645 egl] eglSwapBuffers enter
+[01:00:18] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[mithril W 01:00:18.825 egl] >> eglSwapBuffers
+[mithril W 01:00:18.825 egl] eglSwapBuffers enter
+[01:00:18] [Render thread/INFO] (Minecraft) Preparing spawn area: 2%
+[mithril W 01:00:18.893 egl] >> eglSwapBuffers
+[mithril W 01:00:18.893 egl] eglSwapBuffers enter
+[mithril W 01:00:19.090 egl] >> eglSwapBuffers
+[mithril W 01:00:19.090 egl] eglSwapBuffers enter
+[mithril W 01:00:19.252 egl] >> eglSwapBuffers
+[mithril W 01:00:19.252 egl] eglSwapBuffers enter
+[01:00:19] [Render thread/INFO] (Minecraft) Preparing spawn area: 2%
+[mithril W 01:00:19.392 egl] >> eglSwapBuffers
+[mithril W 01:00:19.392 egl] eglSwapBuffers enter
+[mithril W 01:00:19.446 egl] >> eglSwapBuffers
+[mithril W 01:00:19.446 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117b7f81c ?? (+0x117b7f81c)
+[mithril] end of backtrace
+
+[mithril] FATAL: signal 10 (SIGBUS), fault addr 0x1049d0000
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117bb3bc4 ?? (+0x117bb3bc4)
+[mithril] end of backtrace
+[mithril W 01:00:19.619 egl] >> eglSwapBuffers
+[mithril W 01:00:19.619 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x116b3d04c ?? (+0x116b3d04c)
+[mithril] end of backtrace
+[mithril W 01:00:19.720 egl] >> eglSwapBuffers
+[mithril W 01:00:19.720 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 10 (SIGBUS), fault addr 0x1049d0000
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117a79038 ?? (+0x117a79038)
+[mithril] end of backtrace
+[mithril W 01:00:19.798 egl] >> eglSwapBuffers
+[mithril W 01:00:19.798 egl] eglSwapBuffers enter
+[01:00:19] [Render thread/INFO] (Minecraft) Preparing spawn area: 18%
+[mithril W 01:00:19.884 egl] >> eglSwapBuffers
+[mithril W 01:00:19.884 egl] eglSwapBuffers enter
+[mithril W 01:00:20.043 egl] >> eglSwapBuffers
+[mithril W 01:00:20.044 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x110b40f8c ?? (+0x110b40f8c)
+[mithril] end of backtrace
+[mithril W 01:00:20.232 egl] >> eglSwapBuffers
+[mithril W 01:00:20.232 egl] eglSwapBuffers enter
+[01:00:20] [Render thread/INFO] (Minecraft) Preparing spawn area: 18%
+[mithril W 01:00:20.385 egl] >> eglSwapBuffers
+[mithril W 01:00:20.385 egl] eglSwapBuffers enter
+[mithril W 01:00:20.510 egl] >> eglSwapBuffers
+[mithril W 01:00:20.510 egl] eglSwapBuffers enter
+[mithril W 01:00:20.631 egl] >> eglSwapBuffers
+[mithril W 01:00:20.631 egl] eglSwapBuffers enter
+[mithril W 01:00:20.671 egl] >> eglSwapBuffers
+[mithril W 01:00:20.671 egl] eglSwapBuffers enter
+[mithril W 01:00:20.717 egl] >> eglSwapBuffers
+[mithril W 01:00:20.717 egl] eglSwapBuffers enter
+[01:00:20] [Render thread/INFO] (Minecraft) Preparing spawn area: 51%
+[mithril W 01:00:20.835 egl] >> eglSwapBuffers
+[mithril W 01:00:20.835 egl] eglSwapBuffers enter
+[mithril W 01:00:20.945 egl] >> eglSwapBuffers
+[mithril W 01:00:20.945 egl] eglSwapBuffers enter
+[mithril W 01:00:20.982 egl] >> eglSwapBuffers
+[mithril W 01:00:20.982 egl] eglSwapBuffers enter
+[mithril W 01:00:20.988 vk-diag] B1 present frame #180 clearColor=(0.000 0.000 0.000 0.000) draws=35
+[mithril W 01:00:21.153 egl] >> eglSwapBuffers
+[mithril W 01:00:21.153 egl] eglSwapBuffers enter
+[mithril W 01:00:21.294 egl] >> eglSwapBuffers
+[mithril W 01:00:21.295 egl] eglSwapBuffers enter
+[01:00:21] [Render thread/INFO] (Minecraft) Preparing spawn area: 51%
+[mithril W 01:00:21.339 egl] >> eglSwapBuffers
+[mithril W 01:00:21.339 egl] eglSwapBuffers enter
+[mithril W 01:00:21.367 egl] >> eglSwapBuffers
+[mithril W 01:00:21.367 egl] eglSwapBuffers enter
+[mithril W 01:00:21.551 egl] >> eglSwapBuffers
+[mithril W 01:00:21.551 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117caefec ?? (+0x117caefec)
+[mithril] end of backtrace
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117caf4e4 ?? (+0x117caf4e4)
+[mithril]   #03 0x1175f5368 ?? (+0x1175f5368)
+[mithril] end of backtrace
+[mithril W 01:00:21.720 egl] >> eglSwapBuffers
+[mithril W 01:00:21.720 egl] eglSwapBuffers enter
+[01:00:21] [Render thread/INFO] (Minecraft) Preparing spawn area: 51%
+[mithril W 01:00:21.885 egl] >> eglSwapBuffers
+[mithril W 01:00:21.885 egl] eglSwapBuffers enter
+[mithril W 01:00:22.049 egl] >> eglSwapBuffers
+[mithril W 01:00:22.049 egl] eglSwapBuffers enter
+[01:00:22] [Server thread/INFO] (Minecraft) Changing view distance to 12, from 10
+[01:00:22] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[01:00:22] [Render thread/INFO] (Minecraft) Time elapsed: 3383 ms
+[mithril W 01:00:22.182 egl] >> eglSwapBuffers
+[mithril W 01:00:22.182 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0xc
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x116b3d420 ?? (+0x116b3d420)
+[mithril]   #03 0x116b3cf70 ?? (+0x116b3cf70)
+[mithril]   #04 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #05 0x116b3d62c ?? (+0x116b3d62c)
+[mithril]   #06 0x116b3d420 ?? (+0x116b3d420)
+[mithril]   #07 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #08 0x116b3d62c ?? (+0x116b3d62c)
+[mithril]   #09 0x116b3cf70 ?? (+0x116b3cf70)
+[mithril]   #10 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #11 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #12 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #13 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #14 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #15 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #16 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #17 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #18 0x116b3d62c ?? (+0x116b3d62c)
+[mithril]   #19 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #20 0x116b38154 ?? (+0x116b38154)
+[mithril]   #21 0x10624e65c /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (_ZN9JavaCalls11call_helperEP9JavaValueRK12methodHandleP17JavaCallArgumentsP10JavaThread+0x3d8)
+[mithril]   #22 0x10624d594 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (_ZN9JavaCalls12call_virtualEP9JavaValueP5KlassP6SymbolS5_P17JavaCallArgumentsP10JavaThread+0x140)
+[mithril]   #23 0x10624d660 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (_ZN9JavaCalls12call_virtualEP9JavaValue6HandleP5KlassP6SymbolS6_P10JavaThread+0x64)
+[mithril]   #24 0x10631d058 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (_ZL12thread_entryP10JavaThreadS0_+0x9c)
+[mithril]   #25 0x1062629a4 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (_ZN10JavaThread17thread_main_innerEv+0x98)
+[mithril]   #26 0x1067aaff0 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (_ZN6Thread8call_runEv+0xc8)
+[mithril]   #27 0x1065c02b0 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (_ZL19thread_native_entryP6Thread+0x118)
+[mithril]   #28 0x188d23bc8 /usr/lib/system/libsystem_pthread.dylib (_pthread_start+0x88)
+[mithril]   #29 0x188d1eb80 /usr/lib/system/libsystem_pthread.dylib (thread_start+0x8)
+[mithril] end of backtrace
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0xc
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x1172f5680 ?? (+0x1172f5680)
+[mithril] end of backtrace
+[01:00:22] [Render thread/INFO] (Minecraft) [STDOUT]: [mithril-e2e] phase -> WAIT_WORLD
+[mithril W 01:00:22.420 egl] >> eglSwapBuffers
+[mithril W 01:00:22.420 egl] eglSwapBuffers enter
+[mithril W 01:00:22.443 egl] >> eglSwapBuffers
+[mithril W 01:00:22.443 egl] eglSwapBuffers enter
+[mithril W 01:00:22.460 egl] >> eglSwapBuffers
+[mithril W 01:00:22.461 egl] eglSwapBuffers enter
+[mithril W 01:00:22.483 egl] >> eglSwapBuffers
+[mithril W 01:00:22.483 egl] eglSwapBuffers enter
+[mithril W 01:00:22.532 egl] >> eglSwapBuffers
+[mithril W 01:00:22.532 egl] eglSwapBuffers enter
+[mithril W 01:00:22.545 egl] >> eglSwapBuffers
+[mithril W 01:00:22.545 egl] eglSwapBuffers enter
+[mithril W 01:00:22.652 egl] >> eglSwapBuffers
+[mithril W 01:00:22.652 egl] eglSwapBuffers enter
+[mithril W 01:00:22.663 egl] >> eglSwapBuffers
+[mithril W 01:00:22.663 egl] eglSwapBuffers enter
+[01:00:22] [Server thread/INFO] (Minecraft) Player607[local:E:b34d479e] logged in with entity id 21 at (34.5, 65.0, 88.5)
+[mithril W 01:00:22.704 egl] >> eglSwapBuffers
+[mithril W 01:00:22.704 egl] eglSwapBuffers enter
+[01:00:22] [Server thread/INFO] (Minecraft) Player607 joined the game
+[mithril W 01:00:22.780 egl] >> eglSwapBuffers
+[mithril W 01:00:22.780 egl] eglSwapBuffers enter
+[01:00:22] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[01:00:23] [Render thread/INFO] (Minecraft) [STDOUT]: [mithril-e2e] phase -> INWORLD_WARM
+[mithril W 01:00:23.121 vk] VK_ERROR_FEATURE_NOT_PRESENT: Metal does not support disabling primitive restart.
+[mithril W 01:00:23.797 vk] sampler layout/resource check tex=42 imgValid=1 viewValid=1 curLayout=0 declLayout=5 levels=1
+[mithril W 01:00:23.820 egl] >> eglSwapBuffers
+[mithril W 01:00:23.820 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117d01684 ?? (+0x117d01684)
+[mithril] end of backtrace
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117cfc66c ?? (+0x117cfc66c)
+[mithril] end of backtrace
+[mithril W 01:00:24.193 vk] sampler layout/resource check tex=42 imgValid=1 viewValid=1 curLayout=0 declLayout=5 levels=1
+[mithril W 01:00:24.250 egl] >> eglSwapBuffers
+[mithril W 01:00:24.250 egl] eglSwapBuffers enter
+[mithril W 01:00:24.755 vk] sampler layout/resource check tex=42 imgValid=1 viewValid=1 curLayout=0 declLayout=5 levels=1
+[mithril W 01:00:24.815 egl] >> eglSwapBuffers
+[mithril W 01:00:24.815 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0xc
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117c59304 ?? (+0x117c59304)
+[mithril]   #03 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #04 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #05 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #06 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #07 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #08 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #09 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #10 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #11 0x116b3d62c ?? (+0x116b3d62c)
+[mithril]   #12 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #13 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #14 0x116b3d62c ?? (+0x116b3d62c)
+[mithril]   #15 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #16 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #17 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #18 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #19 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #20 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #21 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #22 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #23 0x116b3d62c ?? (+0x116b3d62c)
+[mithril]   #24 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #25 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #26 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #27 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #28 0x116b38154 ?? (+0x116b38154)
+[mithril]   #29 0x10624e65c /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (_ZN9JavaCalls11call_helperEP9JavaValueRK12methodHandleP17JavaCallArgumentsP10JavaThread+0x3d8)
+[mithril]   #30 0x1062c3024 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (_ZL17jni_invoke_staticP7JNIEnv_P9JavaValueP8_jobject11JNICallTypeP10_jmethodIDP18JNI_ArgumentPusherP10JavaThread+0x170)
+[mithril]   #31 0x1062c6894 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (jni_CallStaticVoidMethod+0x108)
+[mithril]   #32 0x10498f598 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (JavaMain+0x914)
+[mithril]   #33 0x104992214 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (__JVMInit_block_invoke+0x48)
+[mithril]   #34 0x18a3c20dc /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (__NSBLOCKOPERATION_IS_CALLING_OUT_TO_A_BLOCK__+0x18)
+[mithril]   #35 0x18a3c1fa4 /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (-[NSBlockOperation main]+0x60)
+[mithril]   #36 0x18a3c1f3c /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (__NSOPERATION_IS_INVOKING_MAIN__+0x10)
+[mithril]   #37 0x18a3c12ac /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (-[NSOperation start]+0x280)
+[mithril]   #38 0x18a3fc004 /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (__NSThreadPerformPerform+0x108)
+[mithril]   #39 0x188e0f3e4 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__+0x1c)
+[mithril]   #40 0x188e0f378 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRunLoopDoSource0+0xac)
+[mithril]   #41 0x188e0f0e4 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRunLoopDoSources0+0xe8)
+[mithril]   #42 0x188e0dd38 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRunLoopRun+0x348)
+[mithril]   #43 0x188e0d368 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (CFRunLoopRunSpecific+0x23c)
+[mithril]   #44 0x104991944 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (CreateExecutionEnvironment+0x194)
+[mithril]   #45 0x10498d704 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (JLI_Launch+0x480)
+[mithril]   #46 0x10494fba0 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/bin/java (main+0x194)
+[mithril]   #47 0x188982b98 /usr/lib/dyld (start+0x17bc)
+[mithril] end of backtrace
+[mithril W 01:00:24.924 vk] sampler layout/resource check tex=42 imgValid=1 viewValid=1 curLayout=0 declLayout=5 levels=1
+[mithril W 01:00:24.972 egl] >> eglSwapBuffers
+[mithril W 01:00:24.972 egl] eglSwapBuffers enter
+[mithril W 01:00:25.050 vk] sampler layout/resource check tex=42 imgValid=1 viewValid=1 curLayout=0 declLayout=5 levels=1
+[mithril W 01:00:25.100 egl] >> eglSwapBuffers
+[mithril W 01:00:25.100 egl] eglSwapBuffers enter
+[mithril W 01:00:25.159 vk] sampler layout/resource check tex=42 imgValid=1 viewValid=1 curLayout=0 declLayout=5 levels=1
+[mithril W 01:00:25.162 vk] vkAllocateDescriptorSets failed (program 14, slot 1, gen 209) — descriptor pool exhausted; growing a secondary pool (log 3)
+[mithril W 01:00:25.221 egl] >> eglSwapBuffers
+[mithril W 01:00:25.221 egl] eglSwapBuffers enter
+[mithril W 01:00:25.329 vk] sampler layout/resource check tex=42 imgValid=1 viewValid=1 curLayout=0 declLayout=5 levels=1
+[mithril W 01:00:25.367 egl] >> eglSwapBuffers
+[mithril W 01:00:25.367 egl] eglSwapBuffers enter
+[mithril W 01:00:25.502 vk] sampler layout/resource check tex=42 imgValid=1 viewValid=1 curLayout=0 declLayout=5 levels=1
+[mithril W 01:00:25.531 egl] >> eglSwapBuffers
+[mithril W 01:00:25.531 egl] eglSwapBuffers enter
+[01:00:25] [Render thread/INFO] (Minecraft) [STDOUT]: [mithril-e2e] warm tick=40 best_fill=0.7863 best_distinct=854 best_stddev=46.1933
+[mithril W 01:00:25.587 vk] sampler layout/resource check tex=42 imgValid=1 viewValid=1 curLayout=0 declLayout=5 levels=1
+[mithril W 01:00:25.622 egl] >> eglSwapBuffers
+[mithril W 01:00:25.622 egl] eglSwapBuffers enter
+[mithril W 01:00:25.678 egl] >> eglSwapBuffers
+[mithril W 01:00:25.678 egl] eglSwapBuffers enter
+[mithril W 01:00:25.743 egl] >> eglSwapBuffers
+[mithril W 01:00:25.743 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 10 (SIGBUS), fault addr 0x1049d0000
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x1179b26c8 ?? (+0x1179b26c8)
+[mithril] end of backtrace
+[mithril W 01:00:25.813 egl] >> eglSwapBuffers
+[mithril W 01:00:25.813 egl] eglSwapBuffers enter
+[mithril W 01:00:25.889 egl] >> eglSwapBuffers
+[mithril W 01:00:25.889 egl] eglSwapBuffers enter
+[mithril W 01:00:26.096 egl] >> eglSwapBuffers
+[mithril W 01:00:26.097 egl] eglSwapBuffers enter
+[mithril W 01:00:26.178 egl] >> eglSwapBuffers
+[mithril W 01:00:26.178 egl] eglSwapBuffers enter
+[mithril W 01:00:26.271 egl] >> eglSwapBuffers
+[mithril W 01:00:26.271 egl] eglSwapBuffers enter
+[mithril W 01:00:26.362 egl] >> eglSwapBuffers
+[mithril W 01:00:26.362 egl] eglSwapBuffers enter
+[mithril W 01:00:26.482 egl] >> eglSwapBuffers
+[mithril W 01:00:26.482 egl] eglSwapBuffers enter
+[mithril W 01:00:26.592 egl] >> eglSwapBuffers
+[mithril W 01:00:26.592 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 10 (SIGBUS), fault addr 0x1049d0000
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117908474 ?? (+0x117908474)
+[mithril] end of backtrace
+[mithril W 01:00:26.677 egl] >> eglSwapBuffers
+[mithril W 01:00:26.677 egl] eglSwapBuffers enter
+[mithril W 01:00:26.749 egl] >> eglSwapBuffers
+[mithril W 01:00:26.749 egl] eglSwapBuffers enter
+[mithril W 01:00:27.018 egl] >> eglSwapBuffers
+[mithril W 01:00:27.018 egl] eglSwapBuffers enter
+[mithril W 01:00:27.139 egl] >> eglSwapBuffers
+[mithril W 01:00:27.139 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x1114f8c74 ?? (+0x1114f8c74)
+[mithril] end of backtrace
+[mithril W 01:00:27.215 egl] >> eglSwapBuffers
+[mithril W 01:00:27.215 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 10 (SIGBUS), fault addr 0x1049d0000
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x110f9f16c ?? (+0x110f9f16c)
+[mithril]   #03 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #04 0x111405e54 ?? (+0x111405e54)
+[mithril]   #05 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #06 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #07 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #08 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #09 0x116b3d62c ?? (+0x116b3d62c)
+[mithril]   #10 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #11 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #12 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #13 0x116b3d17c ?? (+0x116b3d17c)
+[mithril]   #14 0x116b38154 ?? (+0x116b38154)
+[mithril]   #15 0x10624e65c /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (_ZN9JavaCalls11call_helperEP9JavaValueRK12methodHandleP17JavaCallArgumentsP10JavaThread+0x3d8)
+[mithril]   #16 0x1062c3024 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (_ZL17jni_invoke_staticP7JNIEnv_P9JavaValueP8_jobject11JNICallTypeP10_jmethodIDP18JNI_ArgumentPusherP10JavaThread+0x170)
+[mithril]   #17 0x1062c6894 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/server/libjvm.dylib (jni_CallStaticVoidMethod+0x108)
+[mithril]   #18 0x10498f598 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (JavaMain+0x914)
+[mithril]   #19 0x104992214 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (__JVMInit_block_invoke+0x48)
+[mithril]   #20 0x18a3c20dc /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (__NSBLOCKOPERATION_IS_CALLING_OUT_TO_A_BLOCK__+0x18)
+[mithril]   #21 0x18a3c1fa4 /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (-[NSBlockOperation main]+0x60)
+[mithril]   #22 0x18a3c1f3c /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (__NSOPERATION_IS_INVOKING_MAIN__+0x10)
+[mithril]   #23 0x18a3c12ac /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (-[NSOperation start]+0x280)
+[mithril]   #24 0x18a3fc004 /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (__NSThreadPerformPerform+0x108)
+[mithril]   #25 0x188e0f3e4 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__+0x1c)
+[mithril]   #26 0x188e0f378 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRunLoopDoSource0+0xac)
+[mithril]   #27 0x188e0f0e4 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRunLoopDoSources0+0xe8)
+[mithril]   #28 0x188e0dd38 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (__CFRunLoopRun+0x348)
+[mithril]   #29 0x188e0d368 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (CFRunLoopRunSpecific+0x23c)
+[mithril]   #30 0x104991944 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (CreateExecutionEnvironment+0x194)
+[mithril]   #31 0x10498d704 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/lib/libjli.dylib (JLI_Launch+0x480)
+[mithril]   #32 0x10494fba0 /Users/runner/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-100000002.0/arm64/Contents/Home/bin/java (main+0x194)
+[mithril]   #33 0x188982b98 /usr/lib/dyld (start+0x17bc)
+[mithril] end of backtrace
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x10ff246d8 ?? (+0x10ff246d8)
+[mithril] end of backtrace
+[mithril W 01:00:27.327 egl] >> eglSwapBuffers
+[mithril W 01:00:27.327 egl] eglSwapBuffers enter
+[mithril W 01:00:27.419 egl] >> eglSwapBuffers
+[mithril W 01:00:27.419 egl] eglSwapBuffers enter
+[mithril W 01:00:27.518 egl] >> eglSwapBuffers
+[mithril W 01:00:27.518 egl] eglSwapBuffers enter
+[01:00:27] [Render thread/INFO] (Minecraft) [STDOUT]: [mithril-e2e] warm tick=80 best_fill=0.7769 best_distinct=771 best_stddev=49.5212
+[mithril W 01:00:27.594 egl] >> eglSwapBuffers
+[mithril W 01:00:27.595 egl] eglSwapBuffers enter
+[mithril W 01:00:27.738 egl] >> eglSwapBuffers
+[mithril W 01:00:27.738 egl] eglSwapBuffers enter
+[mithril W 01:00:27.836 egl] >> eglSwapBuffers
+[mithril W 01:00:27.836 egl] eglSwapBuffers enter
+[mithril W 01:00:27.918 egl] >> eglSwapBuffers
+[mithril W 01:00:27.918 egl] eglSwapBuffers enter
+[mithril W 01:00:28.149 egl] >> eglSwapBuffers
+[mithril W 01:00:28.149 egl] eglSwapBuffers enter
+[mithril W 01:00:28.264 egl] >> eglSwapBuffers
+[mithril W 01:00:28.264 egl] eglSwapBuffers enter
+[mithril W 01:00:28.349 egl] >> eglSwapBuffers
+[mithril W 01:00:28.349 egl] eglSwapBuffers enter
+[mithril W 01:00:28.448 egl] >> eglSwapBuffers
+[mithril W 01:00:28.448 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 10 (SIGBUS), fault addr 0x1049d0000
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117c9e444 ?? (+0x117c9e444)
+[mithril] end of backtrace
+[mithril W 01:00:28.544 egl] >> eglSwapBuffers
+[mithril W 01:00:28.544 egl] eglSwapBuffers enter
+[mithril W 01:00:28.642 egl] >> eglSwapBuffers
+[mithril W 01:00:28.642 egl] eglSwapBuffers enter
+[mithril W 01:00:28.744 egl] >> eglSwapBuffers
+[mithril W 01:00:28.744 egl] eglSwapBuffers enter
+[mithril W 01:00:28.822 egl] >> eglSwapBuffers
+[mithril W 01:00:28.822 egl] eglSwapBuffers enter
+[mithril W 01:00:28.950 egl] >> eglSwapBuffers
+[mithril W 01:00:28.950 egl] eglSwapBuffers enter
+[mithril W 01:00:29.041 egl] >> eglSwapBuffers
+[mithril W 01:00:29.041 egl] eglSwapBuffers enter
+[mithril W 01:00:29.050 vk-diag] B1 present frame #240 clearColor=(0.000 0.000 0.000 0.000) draws=0
+
+[mithril] FATAL: signal 10 (SIGBUS), fault addr 0x1049d0000
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117c9e444 ?? (+0x117c9e444)
+[mithril] end of backtrace
+[mithril W 01:00:29.118 egl] >> eglSwapBuffers
+[mithril W 01:00:29.118 egl] eglSwapBuffers enter
+[mithril W 01:00:29.195 egl] >> eglSwapBuffers
+[mithril W 01:00:29.195 egl] eglSwapBuffers enter
+[mithril W 01:00:29.270 egl] >> eglSwapBuffers
+[mithril W 01:00:29.270 egl] eglSwapBuffers enter
+[mithril W 01:00:29.335 egl] >> eglSwapBuffers
+[mithril W 01:00:29.335 egl] eglSwapBuffers enter
+[mithril W 01:00:29.403 egl] >> eglSwapBuffers
+[mithril W 01:00:29.403 egl] eglSwapBuffers enter
+[mithril W 01:00:29.469 egl] >> eglSwapBuffers
+[mithril W 01:00:29.469 egl] eglSwapBuffers enter
+[mithril W 01:00:29.542 egl] >> eglSwapBuffers
+[mithril W 01:00:29.542 egl] eglSwapBuffers enter
+[01:00:29] [Render thread/INFO] (Minecraft) [STDOUT]: [mithril-e2e] warm tick=120 best_fill=0.7346 best_distinct=720 best_stddev=63.4264
+[mithril W 01:00:29.719 egl] >> eglSwapBuffers
+[mithril W 01:00:29.719 egl] eglSwapBuffers enter
+[mithril W 01:00:29.836 egl] >> eglSwapBuffers
+[mithril W 01:00:29.836 egl] eglSwapBuffers enter
+[mithril W 01:00:29.913 egl] >> eglSwapBuffers
+[mithril W 01:00:29.913 egl] eglSwapBuffers enter
+[mithril W 01:00:29.982 egl] >> eglSwapBuffers
+[mithril W 01:00:29.982 egl] eglSwapBuffers enter
+[mithril W 01:00:30.075 egl] >> eglSwapBuffers
+[mithril W 01:00:30.075 egl] eglSwapBuffers enter
+[mithril W 01:00:30.225 egl] >> eglSwapBuffers
+[mithril W 01:00:30.225 egl] eglSwapBuffers enter
+[mithril W 01:00:30.318 egl] >> eglSwapBuffers
+[mithril W 01:00:30.319 egl] eglSwapBuffers enter
+[mithril W 01:00:30.403 egl] >> eglSwapBuffers
+[mithril W 01:00:30.403 egl] eglSwapBuffers enter
+[mithril W 01:00:30.729 egl] >> eglSwapBuffers
+[mithril W 01:00:30.729 egl] eglSwapBuffers enter
+[mithril W 01:00:30.835 egl] >> eglSwapBuffers
+[mithril W 01:00:30.836 egl] eglSwapBuffers enter
+[mithril W 01:00:30.930 egl] >> eglSwapBuffers
+[mithril W 01:00:30.930 egl] eglSwapBuffers enter
+[mithril W 01:00:31.013 egl] >> eglSwapBuffers
+[mithril W 01:00:31.013 egl] eglSwapBuffers enter
+[mithril W 01:00:31.215 egl] >> eglSwapBuffers
+[mithril W 01:00:31.215 egl] eglSwapBuffers enter
+[mithril W 01:00:31.326 egl] >> eglSwapBuffers
+[mithril W 01:00:31.326 egl] eglSwapBuffers enter
+[mithril W 01:00:31.469 egl] >> eglSwapBuffers
+[mithril W 01:00:31.469 egl] eglSwapBuffers enter
+[mithril W 01:00:31.610 egl] >> eglSwapBuffers
+[mithril W 01:00:31.610 egl] eglSwapBuffers enter
+[01:00:31] [Render thread/INFO] (Minecraft) [STDOUT]: [mithril-e2e] warm tick=160 best_fill=0.7322 best_distinct=634 best_stddev=64.4487
+[mithril W 01:00:31.785 egl] >> eglSwapBuffers
+[mithril W 01:00:31.786 egl] eglSwapBuffers enter
+[mithril W 01:00:31.902 egl] >> eglSwapBuffers
+[mithril W 01:00:31.902 egl] eglSwapBuffers enter
+[mithril W 01:00:32.029 egl] >> eglSwapBuffers
+[mithril W 01:00:32.029 egl] eglSwapBuffers enter
+[mithril W 01:00:32.129 egl] >> eglSwapBuffers
+[mithril W 01:00:32.129 egl] eglSwapBuffers enter
+[mithril W 01:00:32.236 egl] >> eglSwapBuffers
+[mithril W 01:00:32.236 egl] eglSwapBuffers enter
+[mithril W 01:00:32.330 egl] >> eglSwapBuffers
+[mithril W 01:00:32.330 egl] eglSwapBuffers enter
+[mithril W 01:00:32.417 egl] >> eglSwapBuffers
+[mithril W 01:00:32.417 egl] eglSwapBuffers enter
+[mithril W 01:00:32.492 egl] >> eglSwapBuffers
+[mithril W 01:00:32.492 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117ab2698 ?? (+0x117ab2698)
+[mithril] end of backtrace
+[mithril W 01:00:32.568 egl] >> eglSwapBuffers
+[mithril W 01:00:32.568 egl] eglSwapBuffers enter
+[mithril W 01:00:32.681 egl] >> eglSwapBuffers
+[mithril W 01:00:32.681 egl] eglSwapBuffers enter
+[mithril W 01:00:32.763 egl] >> eglSwapBuffers
+[mithril W 01:00:32.763 egl] eglSwapBuffers enter
+[mithril W 01:00:32.872 egl] >> eglSwapBuffers
+[mithril W 01:00:32.872 egl] eglSwapBuffers enter
+[mithril W 01:00:32.963 egl] >> eglSwapBuffers
+[mithril W 01:00:32.964 egl] eglSwapBuffers enter
+[mithril W 01:00:33.049 egl] >> eglSwapBuffers
+[mithril W 01:00:33.049 egl] eglSwapBuffers enter
+[mithril W 01:00:33.250 egl] >> eglSwapBuffers
+[mithril W 01:00:33.250 egl] eglSwapBuffers enter
+[mithril W 01:00:33.343 egl] >> eglSwapBuffers
+[mithril W 01:00:33.343 egl] eglSwapBuffers enter
+[mithril W 01:00:33.419 egl] >> eglSwapBuffers
+[mithril W 01:00:33.419 egl] eglSwapBuffers enter
+[mithril W 01:00:33.602 egl] >> eglSwapBuffers
+[mithril W 01:00:33.602 egl] eglSwapBuffers enter
+[01:00:33] [Render thread/INFO] (Minecraft) [STDOUT]: [mithril-e2e] warm tick=200 best_fill=0.7310 best_distinct=580 best_stddev=65.1776
+[mithril W 01:00:33.700 egl] >> eglSwapBuffers
+[mithril W 01:00:33.700 egl] eglSwapBuffers enter
+[mithril W 01:00:33.804 egl] >> eglSwapBuffers
+[mithril W 01:00:33.804 egl] eglSwapBuffers enter
+[mithril W 01:00:33.896 egl] >> eglSwapBuffers
+[mithril W 01:00:33.896 egl] eglSwapBuffers enter
+[mithril W 01:00:33.989 egl] >> eglSwapBuffers
+[mithril W 01:00:33.989 egl] eglSwapBuffers enter
+[mithril W 01:00:34.118 egl] >> eglSwapBuffers
+[mithril W 01:00:34.118 egl] eglSwapBuffers enter
+
+[mithril] FATAL: signal 10 (SIGBUS), fault addr 0x1049d0000
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117a88590 ?? (+0x117a88590)
+[mithril] end of backtrace
+[mithril W 01:00:34.214 egl] >> eglSwapBuffers
+[mithril W 01:00:34.214 egl] eglSwapBuffers enter
+[mithril W 01:00:34.289 egl] >> eglSwapBuffers
+[mithril W 01:00:34.289 egl] eglSwapBuffers enter
+[mithril W 01:00:34.368 egl] >> eglSwapBuffers
+[mithril W 01:00:34.368 egl] eglSwapBuffers enter
+[mithril W 01:00:34.441 egl] >> eglSwapBuffers
+[mithril W 01:00:34.441 egl] eglSwapBuffers enter
+[mithril W 01:00:34.515 egl] >> eglSwapBuffers
+[mithril W 01:00:34.515 egl] eglSwapBuffers enter
+[mithril W 01:00:34.599 egl] >> eglSwapBuffers
+[mithril W 01:00:34.599 egl] eglSwapBuffers enter
+[mithril W 01:00:34.715 egl] >> eglSwapBuffers
+[mithril W 01:00:34.715 egl] eglSwapBuffers enter
+[mithril W 01:00:34.805 egl] >> eglSwapBuffers
+[mithril W 01:00:34.805 egl] eglSwapBuffers enter
+[mithril W 01:00:34.913 egl] >> eglSwapBuffers
+[mithril W 01:00:34.913 egl] eglSwapBuffers enter
+[mithril W 01:00:35.000 egl] >> eglSwapBuffers
+[mithril W 01:00:35.000 egl] eglSwapBuffers enter
+[mithril W 01:00:35.085 egl] >> eglSwapBuffers
+[mithril W 01:00:35.085 egl] eglSwapBuffers enter
+[mithril W 01:00:35.176 egl] >> eglSwapBuffers
+[mithril W 01:00:35.176 egl] eglSwapBuffers enter
+[mithril W 01:00:35.271 egl] >> eglSwapBuffers
+[mithril W 01:00:35.271 egl] eglSwapBuffers enter
+[mithril W 01:00:35.354 egl] >> eglSwapBuffers
+[mithril W 01:00:35.354 egl] eglSwapBuffers enter
+[mithril W 01:00:35.362 vk-diag] B1 present frame #300 clearColor=(0.000 0.000 0.000 0.000) draws=0
+[mithril W 01:00:35.460 egl] >> eglSwapBuffers
+[mithril W 01:00:35.460 egl] eglSwapBuffers enter
+[mithril W 01:00:35.572 egl] >> eglSwapBuffers
+[mithril W 01:00:35.572 egl] eglSwapBuffers enter
+[01:00:35] [Render thread/INFO] (Minecraft) [STDOUT]: [mithril-e2e] warm tick=240 best_fill=0.7286 best_distinct=539 best_stddev=65.6859
+[01:00:35] [Render thread/INFO] (Minecraft) [STDOUT]: [mithril-e2e] BEST in-world frame 854x480 uniform_fill=0.7286 distinct=539 gray_stddev=65.6859 identity=true content=true
+[01:00:35] [Render thread/INFO] (Minecraft) [STDOUT]: [mithril-e2e] ALL GATES PASSED; exiting client (code 0)
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117c1ea8c ?? (+0x117c1ea8c)
+[mithril] end of backtrace
+
+[mithril] FATAL: signal 11 (SIGSEGV), fault addr 0x8
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x117cb88a0 ?? (+0x117cb88a0)
+[mithril] end of backtrace
+
+[mithril] FATAL: signal 10 (SIGBUS), fault addr 0x1049d0000
+[mithril]   #00 0x12d27fbb4 /Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib (_ZN7mithril5crash7handlerEiP9__siginfoPv+0xf0)
+[mithril]   #01 0x188d5d6a4 /usr/lib/system/libsystem_platform.dylib (_sigtramp+0x38)
+[mithril]   #02 0x10fc6a88c ?? (+0x10fc6a88c)
+[mithril] end of backtrace
+gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run_6-1796518718741.json
+
+BUILD SUCCESSFUL in 2m 2s
+8 actionable tasks: 8 executed
+[mithril-e2e] gradle runClient exit=0 saw_present=1

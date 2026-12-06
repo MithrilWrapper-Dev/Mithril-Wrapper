@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "built_path": "/Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib",
+  "loaded_path": "/Users/runner/work/Mithril-Wrapper/Mithril-Wrapper/build-minecraft-e2e-native/libmithril.dylib",
+  "built_sha256": "d4ceaebc1c6570136c1e18db583ffbcc19d0a2d9f4789456b0e26d57ce92e8f0",
+  "loaded_sha256": "d4ceaebc1c6570136c1e18db583ffbcc19d0a2d9f4789456b0e26d57ce92e8f0",
+  "exact_image": true,
+  "context_count": 1,
+  "swap_count": 240,
+  "get_proc_address_count": 0,
+  "gl_vendor": "Mithril-Wrapper (EternityQwQ, yitenchen123)",
+  "gl_renderer": "Apple Paravirtual device (Mithril-Wrapper Core) (Apple Paravirtual device, Vulkan 1.2 (MoltenVK))",
+  "gl_version": "4.6.0 \u00a7bMithril-Wrapper\u00a7r 1.0, Vulkan (MoltenVK) Backend, GIT@dc8ab5f54a4c65309b4bb068dfc336b0ab5460d4",
+  "red_pixel_ratio": 0.0
+}
